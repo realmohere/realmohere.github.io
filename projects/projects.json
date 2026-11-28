@@ -2,53 +2,28 @@
   "_how_to_edit": "This file is the single source for every project on the site. Order here = order on the plant (first = lowest branch). Add, remove or reorder entries, then run: python3 tools/build_projects.py. Leave a field as null when you have no real information; the site then shows a clearly marked placeholder. Never put in results you can't back up.",
   "projects": [
     {
-      "slug": "hydrogen-prototype",
-      "title": "Hydrogen-generation prototype",
+      "slug": "linear-to-circular-thesis",
+      "title": "From Linear to Circular",
       "year": null,
-      "status": "Side project",
-      "role": "Designed, built and tested it myself",
-      "summary": "A steel-plate hydrogen-generation system, taken from first concept through construction to practical tests of its gas output.",
-      "outcome": "A working prototype, tested for gas output.",
+      "status": "M.A. thesis",
+      "role": "Author, written with Duisburg Business & Innovation GmbH",
+      "summary": "How policy, institutions, incentives and cooperation shape the move from linear to circular production in post-industrial Duisburg, compared with Amsterdam and Singapore.",
+      "outcome": "Completed as part of the M.A. in Philosophy, Politics & Economics.",
       "tags": [
-        "Mechanical design",
-        "Prototyping",
-        "Testing"
+        "Circular economy",
+        "Policy analysis",
+        "Economic resilience"
       ],
       "image": {
-        "src": "projects/img/hydrogen-prototype.svg",
-        "alt": "Line illustration of two steel plates in water with gas bubbles rising",
+        "src": "projects/img/linear-to-circular-thesis.svg",
+        "alt": "Line illustration of a linear arrow bending into a closed loop around an industrial skyline",
         "kind": "illustration"
       },
       "detail": {
-        "problem": "A hands-on side project: could a simple design built around steel plates generate hydrogen gas, and what does it take to get from a concept on paper to a device that actually works?",
-        "approach": "I worked from concept to construction: designing a system around steel plates, building it, and then testing in practice how much gas it produced.",
-        "contribution": "All of it: the design, the build and the testing.",
-        "outcome": "A working prototype that produced gas in practical tests."
-      }
-    },
-    {
-      "slug": "research-assistant",
-      "title": "GPT-based research assistant",
-      "year": null,
-      "status": "Research tool",
-      "role": "Designed and built it",
-      "summary": "An assistant that finds start-ups and organises their contact details by country and city, to speed up market and partner research.",
-      "outcome": "A working tool that groups start-ups and contacts by country and city.",
-      "tags": [
-        "AI tools",
-        "Market research",
-        "Automation"
-      ],
-      "image": {
-        "src": "projects/img/research-assistant.svg",
-        "alt": "Line illustration of a magnifying glass over a map with marked cities",
-        "kind": "illustration"
-      },
-      "detail": {
-        "problem": "Finding start-ups in a market and collecting their contact details by hand is slow, and the results end up scattered and hard to use for outreach.",
-        "approach": "A GPT-based workflow that identifies start-ups and structures their contact information by country and city, so the results can be used directly for outreach and partner research.",
-        "contribution": "I designed the workflow and built the assistant.",
-        "outcome": "A working assistant that returns start-ups with their contact details grouped by country and city, ready for outreach and partner research."
+        "problem": "Full title: From Linear to Circular: Policy Pathways for Economic Resilience and Sustainability in Duisburg's Post-Industrial Transition. The question was what shapes the shift from linear to circular production in a post-industrial city.",
+        "approach": "A policy and institutional analysis of Duisburg, looking at policy, institutions, incentives and cooperation, with Amsterdam and Singapore as comparative cases. Written alongside my work as a project assistant at Duisburg Business & Innovation GmbH.",
+        "contribution": "Sole author.",
+        "outcome": "Part of my completed M.A. in Philosophy, Politics & Economics at Witten/Herdecke University."
       }
     },
     {
@@ -77,55 +52,79 @@
       }
     },
     {
-      "slug": "linear-to-circular-thesis",
-      "title": "From Linear to Circular",
+      "slug": "hydrogen-prototype",
+      "title": "Hydrogen-generation prototype",
       "year": null,
-      "status": "M.A. thesis",
-      "role": "Author, written with Duisburg Business & Innovation GmbH",
-      "summary": "How policy, institutions, incentives and cooperation shape the move from linear to circular production in post-industrial Duisburg, compared with Amsterdam and Singapore.",
-      "outcome": "Completed as part of the M.A. in Philosophy, Politics & Economics.",
+      "status": "Side project",
+      "role": "Designed, built and tested it myself",
+      "summary": "A steel-plate hydrogen-generation system, taken from first concept through construction to practical tests of its gas output.",
+      "outcome": "A working prototype, tested for gas output.",
       "tags": [
-        "Circular economy",
-        "Policy analysis",
-        "Economic resilience"
+        "Mechanical design",
+        "Prototyping",
+        "Testing"
       ],
       "image": {
-        "src": "projects/img/linear-to-circular-thesis.svg",
-        "alt": "Line illustration of a linear arrow bending into a closed loop around an industrial skyline",
+        "src": "projects/img/hydrogen-prototype.svg",
+        "alt": "Line illustration of two steel plates in water with gas bubbles rising",
         "kind": "illustration"
       },
       "detail": {
-        "problem": "Full title: From Linear to Circular: Policy Pathways for Economic Resilience and Sustainability in Duisburg's Post-Industrial Transition. The question was what shapes the shift from linear to circular production in a post-industrial city.",
-        "approach": "A policy and institutional analysis of Duisburg, looking at policy, institutions, incentives and cooperation, with Amsterdam and Singapore as comparative cases. Written alongside my work as a project assistant at Duisburg Business & Innovation GmbH.",
-        "contribution": "Sole author.",
-        "outcome": "Part of my completed M.A. in Philosophy, Politics & Economics at Witten/Herdecke University."
+        "problem": "A hands-on side project: could a simple design built around steel plates generate hydrogen gas, and what does it take to get from a concept on paper to a device that actually works?",
+        "approach": "I worked from concept to construction: designing a system around steel plates, building it, and then testing in practice how much gas it produced.",
+        "contribution": "All of it: the design, the build and the testing.",
+        "outcome": "A working prototype that produced gas in practical tests."
       }
     },
     {
-      "slug": "personal-website",
-      "title": "This website",
+      "slug": "ai-workflow-automation",
+      "title": "AI workflow automation",
       "year": "2026",
-      "status": "Live",
-      "role": "Designed and built it",
-      "summary": "My personal site, written as plain HTML and hosted free on GitHub Pages, with structured data for search engines and AI assistants and cookieless visitor statistics.",
-      "outcome": "Live at momohammadi.nl, verified in Google Search Console and imported into Bing.",
+      "status": "Personal tools",
+      "role": "Designed and built them",
+      "summary": "Python pipelines that check online sources on a schedule, score new items with AI, draft tailored documents and wait for a human approval before anything is sent.",
+      "outcome": "In personal use, with human approval before anything is sent.",
       "tags": [
-        "Web design",
-        "SEO",
-        "Analytics"
+        "Python",
+        "AI agents",
+        "Automation",
+        "Testing"
       ],
       "image": {
-        "src": "projects/img/personal-website.webp",
-        "alt": "Screenshot of the opening screen of momohammadi.nl",
-        "kind": "screenshot",
-        "width": 1200,
-        "height": 750
+        "src": "projects/img/ai-workflow-automation.svg",
+        "alt": "Line illustration of connected workflow steps ending in a hand-drawn approval tick",
+        "kind": "illustration"
       },
       "detail": {
-        "problem": "I wanted one place that explains my mix of engineering, economics and policy better than a CV can, and that people and search engines can actually find.",
-        "approach": "A single static page without a framework, hosted on GitHub Pages under my own domain. Structured data (JSON-LD), a sitemap and an llms.txt file help search engines and AI assistants understand it. GoatCounter counts visits without cookies.",
-        "contribution": "Design, writing and build, working with AI coding tools.",
-        "outcome": "Live at momohammadi.nl, verified in Google Search Console and imported into Bing Webmaster Tools."
+        "problem": "Checking many online sources by hand and writing a tailored document for every relevant new item is repetitive work that is easy to fall behind on.",
+        "approach": "Scheduled Python pipelines that check sources, filter and score new items with AI, and draft tailored documents. Nothing is sent without a one-tap human approval. A separate review loop has two AI models check each other's work, backed by automated regression tests and an audit of every command run.",
+        "contribution": "I designed and built the pipelines and the review loop.",
+        "outcome": "In personal use. Every outgoing document still needs a human approval before it is sent."
+      }
+    },
+    {
+      "slug": "research-assistant",
+      "title": "GPT-based research assistant",
+      "year": null,
+      "status": "Research tool",
+      "role": "Designed and built it",
+      "summary": "An assistant that finds start-ups and organises their contact details by country and city, to speed up market and partner research.",
+      "outcome": "A working tool that groups start-ups and contacts by country and city.",
+      "tags": [
+        "AI tools",
+        "Market research",
+        "Automation"
+      ],
+      "image": {
+        "src": "projects/img/research-assistant.svg",
+        "alt": "Line illustration of a magnifying glass over a map with marked cities",
+        "kind": "illustration"
+      },
+      "detail": {
+        "problem": "Finding start-ups in a market and collecting their contact details by hand is slow, and the results end up scattered and hard to use for outreach.",
+        "approach": "A GPT-based workflow that identifies start-ups and structures their contact information by country and city, so the results can be used directly for outreach and partner research.",
+        "contribution": "I designed the workflow and built the assistant.",
+        "outcome": "A working assistant that returns start-ups with their contact details grouped by country and city, ready for outreach and partner research."
       }
     },
     {
@@ -207,29 +206,30 @@
       }
     },
     {
-      "slug": "ai-workflow-automation",
-      "title": "AI workflow automation",
+      "slug": "personal-website",
+      "title": "This website",
       "year": "2026",
-      "status": "Personal tools",
-      "role": "Designed and built them",
-      "summary": "Python pipelines that check online sources on a schedule, score new items with AI, draft tailored documents and wait for a human approval before anything is sent.",
-      "outcome": "In personal use, with human approval before anything is sent.",
+      "status": "Live",
+      "role": "Designed and built it",
+      "summary": "My personal site, written as plain HTML and hosted free on GitHub Pages, with structured data for search engines and AI assistants and cookieless visitor statistics.",
+      "outcome": "Live at momohammadi.nl, verified in Google Search Console and imported into Bing.",
       "tags": [
-        "Python",
-        "AI agents",
-        "Automation",
-        "Testing"
+        "Web design",
+        "SEO",
+        "Analytics"
       ],
       "image": {
-        "src": "projects/img/ai-workflow-automation.svg",
-        "alt": "Line illustration of connected workflow steps ending in a hand-drawn approval tick",
-        "kind": "illustration"
+        "src": "projects/img/personal-website.webp",
+        "alt": "Screenshot of the opening screen of momohammadi.nl",
+        "kind": "screenshot",
+        "width": 1200,
+        "height": 750
       },
       "detail": {
-        "problem": "Checking many online sources by hand and writing a tailored document for every relevant new item is repetitive work that is easy to fall behind on.",
-        "approach": "Scheduled Python pipelines that check sources, filter and score new items with AI, and draft tailored documents. Nothing is sent without a one-tap human approval. A separate review loop has two AI models check each other's work, backed by automated regression tests and an audit of every command run.",
-        "contribution": "I designed and built the pipelines and the review loop.",
-        "outcome": "In personal use. Every outgoing document still needs a human approval before it is sent."
+        "problem": "I wanted one place that explains my mix of engineering, economics and policy better than a CV can, and that people and search engines can actually find.",
+        "approach": "A single static page without a framework, hosted on GitHub Pages under my own domain. Structured data (JSON-LD), a sitemap and an llms.txt file help search engines and AI assistants understand it. GoatCounter counts visits without cookies.",
+        "contribution": "Design, writing and build, working with AI coding tools.",
+        "outcome": "Live at momohammadi.nl, verified in Google Search Console and imported into Bing Webmaster Tools."
       }
     }
   ],
