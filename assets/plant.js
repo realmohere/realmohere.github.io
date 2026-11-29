@@ -578,6 +578,36 @@
   }, refresh: function () { if (api.r3) render(uD); } };
 
   start();
+
+  // ---- Keep the visitor's place on refresh and Back ----
+  // The page only gets its full height once this script has run, and some browsers (Safari in
+  // particular) put the old scroll position back before that, so a refresh landed at the top.
+  // We remember the place ourselves and restore it once the scroll track exists. Inside the track the
+  // place is kept as growth progress (u), so it survives a different screen height.
+  var KEY = 'mo-scroll', canStore = false;
+  try { sessionStorage.setItem(KEY + '-t', '1'); sessionStorage.removeItem(KEY + '-t'); canStore = true; } catch (e) {}
+  if (canStore && 'scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+    var place = function () {
+      var y = window.scrollY;
+      if (!animated) return { y: y };
+      var end = trackTop + grow.offsetHeight;
+      return y <= trackTop ? { y: y } : y < end ? { u: target() } : { a: y - end };
+    };
+    window.addEventListener('pagehide', function () {
+      try { sessionStorage.setItem(KEY, JSON.stringify(place())); } catch (e) {}
+    });
+    var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var how = nav ? nav.type : performance.navigation ? ['navigate', 'reload', 'back_forward'][performance.navigation.type] : '';
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    if (saved && (how === 'reload' || how === 'back_forward')) {
+      var y = saved.u != null ? trackTop + saved.u * Hs : saved.a != null ? trackTop + grow.offsetHeight + saved.a : saved.y;
+      window.scrollTo(0, Math.max(0, Math.round(y || 0)));
+      if (animated) { uD = target(); render(uD); }
+    }
+  }
+
   var lastW = W, lastH = H, rt;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
