@@ -77,6 +77,8 @@ def detail_page(p, i):
         'description': desc, 'url': f'{SITE}projects/{p["slug"]}.html',
         'creator': {'@type': 'Person', '@id': f'{SITE}#mo', 'name': 'Mohammadhossein Mohammadi'},
         'keywords': ', '.join(p.get('tags', [])),
+        'image': SITE + p['image']['src'], 'inLanguage': 'en',
+        **({'dateCreated': str(p['year'])} if p.get('year') else {}),
     }, ensure_ascii=False)
     crumbs = json.dumps({
         '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
