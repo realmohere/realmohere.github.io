@@ -96,6 +96,7 @@ def detail_page(p, i):
 <meta name="author" content="Mohammadhossein Mohammadi">
 <link rel="canonical" href="{SITE}projects/{p["slug"]}.html">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{E(p["title"])} | Mohammadhossein Mohammadi">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{SITE}projects/{p["slug"]}.html">
