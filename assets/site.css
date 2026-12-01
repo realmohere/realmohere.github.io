@@ -15,6 +15,7 @@
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --p-dark: #183D30; --p-mid: #3F6A4C; --p-light: #78916B; --p-xlight: #A3B694; --p-pale: #C9D3B8;
   --soil-top: #E3DBC9; --soil-mid: #DDD3BF; --soil-low: #ECE7DB;
+  --bark: #5E4A3A;
   --nav-h: 60px;
   --max: 1120px;
   color-scheme: light;
@@ -22,13 +23,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #131915; --paper: #1A211C; --fg: #ECE8DD; --muted: #AEB1A6; --line: #2E3730;
-    --forest: #A9CBB4; --leaf: #8FA882; --terra: #D79474; --terra-ink: #E2A585; --soft: #222B25; --p-dark: #2F5A42; --p-mid: #4D7A5A; --p-light: #7C9C6E; --p-xlight: #A2BA92; --p-pale: #C3D1B3; --soil-top: #222A23; --soil-mid: #1E251F; --soil-low: #161B17;
+    --forest: #A9CBB4; --leaf: #8FA882; --terra: #D79474; --terra-ink: #E2A585; --soft: #222B25; --p-dark: #2F5A42; --p-mid: #4D7A5A; --p-light: #7C9C6E; --p-xlight: #A2BA92; --p-pale: #C3D1B3; --soil-top: #222A23; --soil-mid: #1E251F; --soil-low: #161B17; --bark: #7A6350;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -18px rgba(0, 0, 0, .7); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #131915; --paper: #1A211C; --fg: #ECE8DD; --muted: #AEB1A6; --line: #2E3730;
-  --forest: #A9CBB4; --leaf: #8FA882; --terra: #D79474; --terra-ink: #E2A585; --soft: #222B25; --p-dark: #2F5A42; --p-mid: #4D7A5A; --p-light: #7C9C6E; --p-xlight: #A2BA92; --p-pale: #C3D1B3; --soil-top: #222A23; --soil-mid: #1E251F; --soil-low: #161B17;
+  --forest: #A9CBB4; --leaf: #8FA882; --terra: #D79474; --terra-ink: #E2A585; --soft: #222B25; --p-dark: #2F5A42; --p-mid: #4D7A5A; --p-light: #7C9C6E; --p-xlight: #A2BA92; --p-pale: #C3D1B3; --soil-top: #222A23; --soil-mid: #1E251F; --soil-low: #161B17; --bark: #7A6350;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -18px rgba(0, 0, 0, .7); color-scheme: dark;
 }
 
@@ -111,7 +112,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 560; letter-spacing: -0.015
 .plant .soil .stone { fill: color-mix(in oklab, var(--terra) 25%, var(--muted)); opacity: .28; }
 .plant .grass path { fill: var(--p-light); opacity: .55; }
 .plant .plant-shadow { fill: url(#seedShadow); }
-.plant .stem, .plant .branch { fill: var(--p-dark); }
+.plant .stem, .plant .branch { fill: var(--bark); }
 .plant .hl { fill: var(--p-xlight); opacity: .38; }
 .plant .sh { fill: #000; opacity: .18; }
 .plant .root { fill: color-mix(in oklab, var(--terra) 50%, var(--fg)); opacity: .5; }
@@ -319,3 +320,10 @@ ul.what { padding-left: 1.1em; display: grid; gap: 6px; }
 }
 .grow.is-side .finale .btn:not(.primary) { background: var(--bg); }
 @media (max-height: 559px) and (orientation: landscape) { .grow .hero .skipanim { background: var(--bg); padding: 0 6px; margin-left: -6px; border-radius: 8px; } }
+/* Phones: the story card rises from the bottom over the soil, so it stays short (no picture) and the crown stays in view */
+@media (max-width: 759px) { .scene-cards .pcard-media { display: none; } }
+.grow.is-side .finale { top: calc(var(--nav-h) + 12px); }
+@media (max-width: 759px) { .grow.is-side .finale h2 { font-size: 1.6rem; } .grow.is-side .finale p { margin-bottom: 12px; } .grow.is-side .finale .actions { gap: 8px; } }
+@media (max-width: 759px) { .grow.is-side .finale h2 { font-size: 1.5rem; } .grow.is-side .finale p { font-size: .875rem; line-height: 1.55; } }
+/* Upright tablets use the same centred tree as phones, so branch markers show the year only */
+.grow.is-below .plant-label .t { display: none; }
