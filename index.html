@@ -91,7 +91,7 @@
   <nav class="nav" aria-label="Sections">
     <a class="opt-s" href="#about">About</a>
     <a href="#download" data-goatcounter-click="nav-download">Download</a>
-    <a href="#projects">Projects</a>
+    <a class="opt-xs" href="#projects">Projects</a>
     <a class="opt" href="#experience">Experience</a>
     <a class="opt" href="#education">Education</a>
     <a href="#contact">Contact</a>
@@ -705,7 +705,7 @@
 
   // Header border, back-to-top and active nav link
   var top = document.querySelector('.top'), toTop = document.getElementById('toTop'), grow = document.getElementById('grow');
-  var links = [].slice.call(document.querySelectorAll('.nav a'));
+  var links = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));   // in-page sections only (not Apps, a separate page)
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var ticking = false;
   function onScroll() {
@@ -743,6 +743,7 @@
 })();
 </script>
 <script src="assets/plant.js"></script>
+<script src="assets/keep-place.js" defer></script>
 <script type="module" src="assets/plant3d.js"></script>
 <script data-goatcounter="https://realmohere.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

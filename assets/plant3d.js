@@ -101,6 +101,19 @@ function start(THREE) {
     x.strokeStyle = 'rgba(120,50,30,.25)'; x.lineWidth = 1;
     for (let j = -2; j <= 2; j++) { x.beginPath(); x.moveTo(w / 2, h); x.quadraticCurveTo(w / 2 + j * 9, h * 0.5, w / 2 + j * 15, h * 0.12); x.stroke(); }
   });
+  // Bark: warm brown with long dark furrows and pale ridges, tiled along trunk and limbs
+  const texBark = canvasTex(128, 256, (x, w, h) => {
+    x.fillStyle = '#6b5240'; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 46; i++) {
+      const px = rnd(i + 401) * w, wd = 1.5 + rnd(i + 403) * 4, dark = rnd(i + 405) > 0.45;
+      x.strokeStyle = dark ? `rgba(40,28,20,${0.35 + rnd(i + 407) * 0.35})` : `rgba(170,140,110,${0.18 + rnd(i + 409) * 0.2})`;
+      x.lineWidth = wd; x.beginPath(); x.moveTo(px, -10);
+      for (let y = 0; y <= h + 20; y += 16) x.lineTo(px + Math.sin(y * 0.05 + i) * 3 + (rnd(i * 31 + y) - 0.5) * 2, y);
+      x.stroke();
+    }
+    for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(30,20,14,${0.08 + rnd(i + 501) * 0.12})`; x.fillRect(rnd(i + 503) * w, rnd(i + 505) * h, 1 + rnd(i) * 2, 2 + rnd(i + 7) * 6); }
+  });
+  texBark.wrapS = texBark.wrapT = THREE.RepeatWrapping;
   let texSoil = null;
   function soilTex(top, mid, low) {
     return canvasTex(512, 256, (x, w, h) => {
@@ -116,7 +129,8 @@ function start(THREE) {
 
   // ---- Materials ----
   const mats = {
-    stem: new THREE.MeshStandardMaterial({ color: 0x1f4a34, roughness: 0.55, metalness: 0 }),
+    stem: new THREE.MeshStandardMaterial({ map: texBark, color: 0xffffff, roughness: 0.92, metalness: 0 }),
+    crown: new THREE.MeshStandardMaterial({ map: texLeafA, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.62 }),
     root: new THREE.MeshStandardMaterial({ color: 0x9b7a5c, roughness: 0.9 }),
     leafA: new THREE.MeshStandardMaterial({ map: texLeafA, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.62 }),
     leafB: new THREE.MeshStandardMaterial({ map: texLeafB, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.62 }),
@@ -151,8 +165,9 @@ function start(THREE) {
 
   // A tube that narrows along a 3D path. It is revealed from its base by drawing only the first
   // segments, with the last ring slid between two points so growth is smooth, not stepped.
-  function tube(pts, r0, r1, radial, mat) {
-    const n = pts.length, pos = new Float32Array(n * radial * 3), idx = [];
+  function tube(pts, r0, r1, radial, mat, flare) {
+    const n = pts.length, pos = new Float32Array(n * radial * 3), uv = new Float32Array(n * radial * 2), idx = [];
+    const frames = [], radii = [];
     const T = new THREE.Vector3(), N = new THREE.Vector3(), B = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1);
     let L = 0; const ls = [0];
     for (let i = 1; i < n; i++) { L += pts[i].distanceTo(pts[i - 1]); ls.push(L); }
@@ -160,13 +175,16 @@ function start(THREE) {
     for (let i = 0; i < n; i++) {
       T.subVectors(pts[Math.min(n - 1, i + 1)], pts[Math.max(0, i - 1)]).normalize();
       N.crossVectors(T, Z).normalize(); B.crossVectors(N, T).normalize();
-      const r = r0 + (r1 - r0) * Math.pow(ls[i] / (L || 1), 0.8);
+      const f = ls[i] / (L || 1);
+      const r = (r0 + (r1 - r0) * Math.pow(f, 0.8)) * (flare ? 1 + 0.55 * Math.exp(-f * 16) : 1);   // a trunk widens at its foot
+      frames.push([N.clone(), B.clone()]); radii.push(r);
       const ring = [];
       for (let j = 0; j < radial; j++) {
         const a = (j / radial) * Math.PI * 2, c = Math.cos(a) * r, s = Math.sin(a) * r;
         const o = (i * radial + j) * 3;
         pos[o] = pts[i].x + N.x * c + B.x * s; pos[o + 1] = pts[i].y + N.y * c + B.y * s; pos[o + 2] = pts[i].z + N.z * c + B.z * s;
         ring.push(pos[o], pos[o + 1], pos[o + 2]);
+        uv[(i * radial + j) * 2] = j / (radial - 1); uv[(i * radial + j) * 2 + 1] = ls[i] / 70;
       }
       rings.push(ring);
     }
@@ -176,12 +194,13 @@ function start(THREE) {
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     geo.setIndex(idx); geo.computeVertexNormals();
     const mesh = new THREE.Mesh(geo, mat);
     mesh.castShadow = true;
     const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), mat); cap.castShadow = true;
     const g = new THREE.Group(); g.add(mesh, cap);
-    let moved = -1;
+    let moved = -1, thick = 1, lastP = -1;
     const P = geo.attributes.position;
     function restore() { if (moved < 0) return; const ring = rings[moved]; for (let j = 0; j < radial; j++) P.setXYZ(moved * radial + j, ring[j * 3], ring[j * 3 + 1], ring[j * 3 + 2]); moved = -1; }
     return {
@@ -191,8 +210,24 @@ function start(THREE) {
         const s = (t - ls[i - 1]) / ((ls[i] - ls[i - 1]) || 1);
         return new THREE.Vector3().lerpVectors(pts[i - 1], pts[i], s);
       },
-      radiusAt(f) { return r0 + (r1 - r0) * Math.pow(clamp(f, 0, 1), 0.8); },
+      radiusAt(f) { return (r0 + (r1 - r0) * Math.pow(clamp(f, 0, 1), 0.8)) * thick; },
+      // girth: a young stem is slim and thickens into a trunk as the tree ages
+      thicken(m) {
+        if (Math.abs(m - thick) < 0.004) return;
+        thick = m; moved = -1;
+        for (let i = 0; i < n; i++) {
+          const [Nn, Bn] = frames[i], r = radii[i] * m, ring = rings[i];
+          for (let j = 0; j < radial; j++) {
+            const a = (j / radial) * Math.PI * 2, c = Math.cos(a) * r, s = Math.sin(a) * r;
+            ring[j * 3] = pts[i].x + Nn.x * c + Bn.x * s; ring[j * 3 + 1] = pts[i].y + Nn.y * c + Bn.y * s; ring[j * 3 + 2] = pts[i].z + Nn.z * c + Bn.z * s;
+            P.setXYZ(i * radial + j, ring[j * 3], ring[j * 3 + 1], ring[j * 3 + 2]);
+          }
+        }
+        P.needsUpdate = true; geo.computeVertexNormals();
+        if (lastP >= 0) { const p = lastP; lastP = -1; this.set(p); }
+      },
       set(p) {
+        lastP = p;
         restore();
         if (p <= 0.003) { g.visible = false; return; }
         g.visible = true;
@@ -205,7 +240,7 @@ function start(THREE) {
         }
         P.needsUpdate = true;
         geo.setDrawRange(0, i * radial * 6);
-        const tip = new THREE.Vector3().lerpVectors(pts[i - 1], pts[i], s), r = r0 + (r1 - r0) * Math.pow(p, 0.8);
+        const tip = new THREE.Vector3().lerpVectors(pts[i - 1], pts[i], s), r = (r0 + (r1 - r0) * Math.pow(p, 0.8)) * thick;
         cap.position.copy(tip); cap.scale.setScalar(r * 0.98);
       },
     };
@@ -254,6 +289,30 @@ function start(THREE) {
       petals.forEach((t) => { t.rotation.x = (8 + 74 * o) * rad; });
       heart.scale.setScalar(0.4 + 0.6 * o);
     } };
+  }
+
+  // A clump of foliage for the crown: many leaves in one instanced mesh, scattered through a rounded volume
+  // and facing every way, so it reads as a mass of leaves rather than single leaves on a stalk.
+  function clump(center, rx, ry, rz, count, leafLen, seed) {
+    const g = new THREE.Group(); g.position.copy(center);
+    const mesh = new THREE.InstancedMesh(leafGeo, mats.crown, count);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color(), p = new THREE.Vector3(), sc = new THREE.Vector3();
+    for (let i = 0; i < count; i++) {
+      const j = seed * 1000 + i;
+      // more leaves near the surface of the clump, where light reaches them
+      const th = rnd(j + 1) * Math.PI * 2, ph = Math.acos(2 * rnd(j + 2) - 1), rr = 0.45 + 0.55 * Math.sqrt(rnd(j + 3));
+      p.set(Math.sin(ph) * Math.cos(th) * rx * rr, Math.cos(ph) * ry * rr * (Math.cos(ph) < 0 ? 0.7 : 1), Math.sin(ph) * Math.sin(th) * rz * rr);
+      e.set((rnd(j + 4) - 0.5) * 2.4, rnd(j + 5) * Math.PI * 2, (rnd(j + 6) - 0.5) * 2.4);
+      const L = leafLen * (0.75 + rnd(j + 7) * 0.5);
+      m4.compose(p, q.setFromEuler(e), sc.set(L, L * 0.5, L * 0.45));
+      mesh.setMatrixAt(i, m4);
+      // lighter, yellower leaves on top and outside, darker inside and below
+      const lift = 0.5 + 0.5 * (p.y / (ry || 1));
+      mesh.setColorAt(i, c.setHSL(0.24 + rnd(j + 8) * 0.06 - lift * 0.02, 0.35 + rnd(j + 9) * 0.2, 0.62 + lift * 0.22 + rnd(j + 10) * 0.1));
+    }
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    g.add(mesh);
+    return { g, set(v) { if (v <= 0.003) { g.visible = false; return; } g.visible = true; g.scale.setScalar(v); } };
   }
 
   // ---- Scene ----
@@ -335,10 +394,15 @@ function start(THREE) {
     // Plant: rebuilt from the flat geometry, with depth added
     const stemZ = (f) => (mobile ? 6 : 16) * Math.sin(f * 3.3 + 0.4) * Math.min(1, f * 2.2);
     const stemPts = sc.stem.pts.map((p, i, a) => V(p.x, p.y, stemZ(i / (a.length - 1))));
-    const stem = tube(stemPts, sc.stem.w0 * 0.55, sc.stem.w1 * 0.55, 12, mats.stem);
+    const stem = tube(stemPts, sc.stem.w0 * 0.5, sc.stem.w1 * 0.5, 16, mats.stem, true);
     plant.add(stem.g);
     const stemAt = (f) => stem.at(f);
     const stemFracOfY = (y) => clamp((sc.stem.pts[0].y - y) / (sc.stem.pts[0].y - sc.stem.pts[sc.stem.pts.length - 1].y), 0, 1);
+
+    // the top of the crown, around the leader
+    const longest = Math.max(40, ...sc.branches.map((b) => Math.abs(b.E.x - b.br.pts[0].x)));
+    const topC = clump(stem.at(0.94).add(new THREE.Vector3(0, longest * 0.1, -10)), longest * 0.5, longest * 0.4, longest * 0.45, mobile ? 80 : 140, mobile ? 19 : clamp(longest * 0.12, 24, 36), 977);
+    plant.add(topC.g);
 
     // the growing tip: a closed pair of young leaves
     const apex = new THREE.Group();
@@ -354,8 +418,8 @@ function start(THREE) {
 
     const leaves = [];
     let li = 0;
-    sc.cotys.forEach((d) => { const L = leaf3(d, V(d.x, d.y, stemZ(stemFracOfY(d.y))), li++); plant.add(L.g); leaves.push([d, L]); });
-    sc.stemLeaves.forEach((s) => { const d = s.l; const L = leaf3(d, V(d.x, d.y, stemZ(stemFracOfY(d.y))), li++); plant.add(L.g); leaves.push([d, L]); });
+    sc.cotys.forEach((d) => { const L = leaf3(d, V(d.x, d.y, stemZ(stemFracOfY(d.y))), li++); plant.add(L.g); leaves.push([d, L, stemFracOfY(d.y)]); });
+    sc.stemLeaves.forEach((s) => { const d = s.l; const L = leaf3(d, V(d.x, d.y, stemZ(stemFracOfY(d.y))), li++); plant.add(L.g); leaves.push([d, L, stemFracOfY(d.y)]); });
 
     const brs = sc.branches.map((b, i) => {
       const n = b.br.pts.length, z0 = stemZ(stemFracOfY(b.br.pts[0].y));
@@ -364,11 +428,35 @@ function start(THREE) {
       const t = tube(pts, b.br.w0 * 0.55, b.br.w1 * 0.55, 10, mats.stem);
       plant.add(t.g);
       const bl = b.leaves.map((L, j) => { const d = L.l; const m = leaf3(d, t.at(L.f), li++); plant.add(m.g); return [d, m]; });
-      const tipP = pts[n - 1], tan = new THREE.Vector3().subVectors(pts[n - 1], pts[n - 3]).normalize();
+      const tipP = pts[n - 1].clone(), tan = new THREE.Vector3().subVectors(pts[n - 1], pts[n - 3]).normalize();
+      tipP.z += mobile ? 6 : 12;   // the blossom sits on the outside of the crown, towards the viewer
       const fl = flower3(b.bloom, tipP, tan); plant.add(fl.g);
-      const node = new THREE.Mesh(new THREE.SphereGeometry(b.br.w0 * 0.62, 12, 8), mats.stem);
+      const node = new THREE.Mesh(new THREE.SphereGeometry(b.br.w0 * 0.55, 12, 8), mats.stem);
       node.position.copy(pts[0]); node.castShadow = true; plant.add(node);
-      return { b, t, bl, fl, node, tip: tipP };
+      // twigs off the limb, reaching up and out into the foliage
+      const twigs = [];
+      const tw = (f, side, j) => {
+        const o = t.at(f), d = new THREE.Vector3().subVectors(t.at(Math.min(1, f + 0.05)), o).normalize();
+        const len2 = t.L * (mobile ? 0.45 : 0.32) * (0.8 + rnd(i * 7 + j) * 0.4);
+        const dir = d.clone().add(new THREE.Vector3(0, 0.9, 0)).add(new THREE.Vector3(0, 0, side * 0.9)).normalize();
+        const e = o.clone().addScaledVector(dir, len2), mid = o.clone().lerp(e, 0.5).add(new THREE.Vector3(0, len2 * 0.08, 0));
+        const tp = new THREE.CatmullRomCurve3([o, mid, e]).getPoints(10);
+        const tt = tube(tp, Math.max(0.8, t.radiusAt(f) * 0.6), 0.5, 6, mats.stem); plant.add(tt.g);
+        twigs.push({ t: tt, f });
+        return e;
+      };
+      const e1 = tw(0.42, rnd(i + 81) > 0.5 ? 1 : -1, 1), e2 = tw(0.7, rnd(i + 83) > 0.5 ? 1 : -1, 2);
+      // foliage: one big clump around the outer limb and smaller ones on the twigs
+      const Lb = t.L, base = mobile ? 0.55 : 0.5;
+      const cc = t.at(0.7).add(new THREE.Vector3(0, Lb * 0.12, -Lb * 0.05));
+      const leafLen = mobile ? 19 : clamp(Lb * 0.13, 24, 36);
+      const clumps = [
+        clump(cc, Lb * base, Lb * base * 0.72, Lb * base * 0.85, mobile ? 70 : 120, leafLen, i * 3 + 1),
+        clump(e1, Lb * 0.3, Lb * 0.24, Lb * 0.28, mobile ? 28 : 46, leafLen, i * 3 + 2),
+        clump(e2, Lb * 0.32, Lb * 0.26, Lb * 0.3, mobile ? 28 : 46, leafLen, i * 3 + 3),
+      ];
+      clumps.forEach((c) => plant.add(c.g));
+      return { b, t, bl, fl, node, tip: tipP, twigs, clumps };
     });
 
     // Seed: two halves of a shiny husk that split open at the ground
@@ -384,7 +472,7 @@ function start(THREE) {
     const sL = half(-1), sR = half(1);
     plant.add(seed);
 
-    parts = { stem, apex, roots, leaves, brs, sL, sR, seed };
+    parts = { stem, apex, roots, leaves, brs, sL, sR, seed, topC };
 
     // Sun from the upper left and slightly in front; its shadow falls behind the plant onto the ground
     sun.position.set(cx - W * 0.6, -g + H * 1.3, H * 0.9);
@@ -401,8 +489,16 @@ function start(THREE) {
   const v3 = new THREE.Vector3();
   function render(u, tx, ty, s) {
     if (!parts) return;
-    const { stem, apex, roots, leaves, brs, sL, sR } = parts;
+    const { stem, apex, roots, leaves, brs, sL, sR, topC } = parts;
     const sc = S;
+    // Age of the tree: 0 while it is a seedling, 1 once every chapter has grown.
+    // The stem thickens into a trunk, its bark darkens from green to brown, and the seedling leaves fall.
+    const total0 = sc.branches.length, S0 = 2.05, END = S0 + total0 * 1.1;
+    const age = eo(k(u, S0 - 0.6, END));
+    stem.thicken(0.32 + 0.68 * age);
+    const wood = k(u, S0 - 0.4, S0 + 2.2);
+    mats.stem.color.setRGB(0.55 + 0.45 * wood, 0.85 + 0.15 * wood, 0.5 + 0.5 * wood);
+    const drop = k(u, S0 + 0.8, S0 + 3.6);
     // the whole scene follows the flat camera (side shift on phones, step back at the end)
     world.position.set(tx, -ty, 0); world.scale.setScalar(s);
 
@@ -421,10 +517,15 @@ function start(THREE) {
       apex.rotation.z = Math.atan2(tp.y - tq.y, tp.x - tq.x) - Math.PI / 2;
       apex.scale.setScalar(clamp(stem.radiusAt(ps) / 2.2, 0.45, 1.4));
     } else apex.visible = false;
-    leaves.forEach(([d, L]) => L.set(Math.max(0, d.v)));
+    // leaves low on the trunk fall as it becomes a clear bole; those on the upper leader stay
+    leaves.forEach(([d, L, f]) => L.set(Math.max(0, d.v) * (f < 0.3 ? 1 - drop : 1)));
+    const fullness = 0.45 + 0.55 * age;
+    topC.set(eo(k(u, S0 + total0 * 1.1 * 0.45, END)) * fullness);   // the top of the crown closes last, as the tree matures
     brs.forEach((B) => {
       const bp = Math.max(0, B.b.br.p);
       B.t.set(bp);
+      B.twigs.forEach((w) => w.t.set(k(bp, w.f + 0.05, w.f + 0.45)));
+      B.clumps.forEach((c, j) => c.set(eo(k(bp, j ? 0.55 : 0.35, 1)) * fullness));
       B.node.visible = bp > 0.01;
       B.bl.forEach(([d, L]) => L.set(Math.max(0, d.v)));
       B.fl.set(B.b.bloom.gv || 0, B.b.bloom.ov || 0);
