@@ -98,7 +98,7 @@
   }
 
   // ---- Scene state (rebuilt on resize) ----
-  var W, H, g, mobile, cx, dxFinal, topY, navH, sE, defs, cam, maskN;
+  var W, H, g, mobile, below = false, cx, dxFinal, topY, navH, sE, defs, cam, maskN, sl = 0, sr = 0, side = false, dxSide = 0;
   var finaleBot = 0, apex, stemW, plantShadow, seed, rootMain, rootlets, stem, shootFrac, cotys, stemLeaves, branches, finaleH;
   var trackTop = 0, Hs = 1, uD = -1, raf = 0, lastCam = '';
 
@@ -204,9 +204,20 @@
     } };
   }
 
+  // Notch and camera-cutout space on each side (non-zero mostly on phones held sideways)
+  function insets() {
+    var p = document.createElement('div');
+    p.style.cssText = 'position:absolute;visibility:hidden;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)';
+    stage.appendChild(p);
+    var cs = getComputedStyle(p), r = [parseFloat(cs.paddingLeft) || 0, parseFloat(cs.paddingRight) || 0];
+    stage.removeChild(p);
+    return r;
+  }
+
   function build() {
     W = stage.clientWidth; navH = 60;
     mobile = W < 760;
+    var ins = insets(); sl = ins[0]; sr = ins[1];
     if (animated) {
       H = stage.clientHeight;
     } else {
@@ -220,7 +231,18 @@
     g = Math.round(H * (mobile ? 0.9 : 0.87));
     if (!animated) g = H - 46;
     cx = Math.round(W / 2);
-    dxFinal = mobile ? 34 - cx : 0;
+    // Short, wide screens (a phone on its side): the closing invitation becomes a side panel next to the plant
+    side = animated && H < 560 && W > H * 1.25;
+    // Upright phones and tablets: the tree stands in the middle with its full crown, and each card rises from the bottom
+    below = animated && !side && (mobile || (W < 1000 && H > W));
+    grow.classList.toggle('is-below', below);
+    // Phones held upright keep the tree in the middle (cards rise from the bottom); a small phone on its side
+    // moves the tree to the left third so the cards fit beside it
+    dxFinal = mobile && side ? Math.round(W * 0.24) + sl - cx : 0;
+    dxSide = side && !mobile ? Math.round(W * 0.74 - cx) : 0;
+    grow.classList.toggle('is-side', side);
+    finale.style.left = side && !mobile ? '0px' : '';
+    finale.style.right = side && !mobile ? Math.round(W * 0.5) + 'px' : '';
     topY = animated ? navH + Math.max(26, H * 0.06) : 34;
 
     // Ground: a delicate line and a faint tonal change, outside the camera so it stays put
@@ -278,13 +300,15 @@
                 y: g - 5 - (g - 5 - topY) * s });
     }
     measure(sp);
-    stem = grower(cam, sp, mobile ? 6 : 10, 1.6, 'stem');
+    // A tree trunk: thick at the foot, tapering to a slim leader at the top
+    var tw = mobile ? 18 : Math.round(clamp(H * 0.045, 26, 42)), tw1 = mobile ? 2.4 : 3.2;
+    stem = grower(cam, sp, tw, tw1, 'stem');
     shootFrac = (mobile ? 58 : 92) / sp.L;
     // the growing tip: a small pointed bud that rides on the end of the stem
     apex = el('g', {}, cam);
     el('path', { 'class': 'leaf-u2', d: 'M-3 -4.6Q7 -6 17 -0.8Q8 1.2 -3 0.6Z' }, apex);
     el('path', { 'class': 'leaf-l2', d: 'M-3 4.6Q7 6 16 1Q8 -1 -3 -0.6Z' }, apex);
-    apex.style.visibility = 'hidden'; stemW = [mobile ? 6 : 10, 1.6];
+    apex.style.visibility = 'hidden'; stemW = [tw, tw1];
 
     // Seed leaves (cotyledons), low on the stem
     var cp = at(sp, (mobile ? 34 : 50) / sp.L), cl = mobile ? 18 : 28;
@@ -293,17 +317,23 @@
     // Branches: one per project, alternating sides, natural variation in length and angle
     var cardW = mobile ? 0 : Math.round(clamp(W * 0.27, 290, 350));
     var maxLen = clamp(W / 2 - cardW - 70, 80, 290);
+    var maxLenM = side ? clamp(W * 0.24 - 66, 50, 110) : clamp(W / 2 - 56 - Math.max(sl, sr), 60, 330);
     var attachFrac = [];
     branches = [];
     items.forEach(function (li, i) {
       var fa = 0.25 + 0.71 * (i + 0.5) / Math.max(N, 1);
       attachFrac.push(fa);
-      var S = at(sp, fa), dir = mobile ? 1 : (i % 2 ? 1 : -1);
-      var len = mobile ? 30 + rnd(i + 2) * 10 : maxLen * (0.62 + 0.38 * rnd(i + 3));
-      var rise = mobile ? 6 : 16 + rnd(i + 7) * 34;
-      var E = { x: S.x + dir * len, y: S.y - rise };
-      var bp = cubic(S, { x: S.x + dir * len * 0.3, y: S.y + 4 }, { x: S.x + dir * len * 0.7, y: S.y - rise * 0.85 }, E, 26);
-      var b = { i: i, dir: dir, E: E, br: grower(cam, bp, mobile ? 3.8 : 6, 1.3, 'branch'), leaves: [] };
+      var S = at(sp, fa), dir = i % 2 ? 1 : -1;
+      // Crown shape: limbs are longest a third of the way up and short near the top, so the crown is a dome
+      var crown = Math.sin(Math.PI * (0.25 + 0.65 * (fa - 0.25) / 0.71));
+      var len = mobile || below ? maxLenM * (0.5 + 0.5 * crown) * (0.88 + 0.12 * rnd(i + 2)) : maxLen * (0.5 + 0.5 * crown) * (0.86 + 0.14 * rnd(i + 3));
+      // limbs leave the trunk at an upward angle and bend outwards, like a broadleaf tree
+      var rise = mobile ? len * 0.45 : len * (0.3 + 0.22 * rnd(i + 7)) + 10;
+      var E = { x: S.x + dir * len, y: Math.max(topY + 16, S.y - rise) };
+      rise = S.y - E.y;
+      var bp = cubic(S, { x: S.x + dir * len * 0.12, y: S.y - rise * 0.55 }, { x: S.x + dir * len * 0.55, y: S.y - rise * 1.02 }, E, 26);
+      var bw = Math.max(mobile ? 3.8 : 6, (tw + (tw1 - tw) * Math.pow(fa, 0.8)) * 0.58);
+      var b = { i: i, dir: dir, E: E, br: grower(cam, bp, bw, 1.3, 'branch'), leaves: [] };
       var spots = mobile ? [[0.42, -1], [0.72, 1]] : [[0.26, -1], [0.44, 1], [0.6, -1], [0.76, 1], [0.9, -1]];
       spots.forEach(function (sp2, j) {
         var q = at(bp, sp2[0]), a = q.ang;
@@ -334,13 +364,19 @@
 
     seed = buildSeed(cx, g - 1, mobile ? 1.15 : 1.45);
 
+    // Phones on their side: cards and the closing panel start just right of the crown
+    var reach = 0;
+    branches.forEach(function (b) { reach = Math.max(reach, b.E.x - cx); });
+    var cardL = Math.round(cx + dxFinal + reach + 60);
+    if (side && mobile) finale.style.left = Math.round(cx + dxFinal + (reach + 46) * 0.8 + 24) + 'px';   // the tree steps back to 80% at the end
+
     // Cards and labels: copies of the list items, placed at their branch ends
     cardsLayer.textContent = ''; labelsLayer.textContent = '';
     branches.forEach(function (b, i) {
       var li = items[i];
       var title = li.querySelector('.pcard-title');
       var lab = document.createElement('a');
-      lab.className = 'plant-label' + (b.dir < 0 && !mobile ? ' left' : '');
+      lab.className = 'plant-label' + (b.dir < 0 ? ' left' : '');
       lab.href = li.getAttribute('data-href') || ('#' + li.id); lab.tabIndex = -1;
       lab.innerHTML = '<span class="n"></span><span class="t"></span>';
       lab.querySelector('.n').textContent = li.hasAttribute('data-label') ? (li.getAttribute('data-label') || '•') : String(i + 1).padStart(2, '0');
@@ -356,19 +392,21 @@
       c.querySelector('.pcard').removeAttribute('aria-labelledby');
       [].forEach.call(c.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
       var ex = b.E.x + dxFinal;
-      var w = mobile ? Math.round(W - (ex + 12) - 14) : cardW;
+      // Phones: upright, the card rises from the bottom over the soil with the crown above it; sideways, it sits right of the tree
+      var w = below ? Math.min(460, W - 28 - sl - sr) : !mobile ? cardW : Math.min(460, Math.round(W - cardL - 14 - sr));   // capped so lines stay short
       c.style.width = w + 'px';
       cardsLayer.appendChild(c);
       var h = c.offsetHeight;
-      var x = mobile ? ex + 12 : (b.dir < 0 ? ex - 28 - w : ex + 28);
-      x = clamp(x, 14, W - 14 - w);
-      var y = Math.max(navH + 12, Math.min(b.E.y - h * 0.4, H - h - 14));   // never under the header, even for a tall card on a short phone screen
+      var x = below ? Math.round((W - w) / 2) : !mobile ? (b.dir < 0 ? ex - 28 - w : ex + 28) : cardL;
+      x = clamp(x, 14 + sl, W - 14 - sr - w);
+      var y = below ? H - h - 14 : Math.max(navH + 12, Math.min(b.E.y - h * 0.4, H - h - 14));   // never under the header, even for a tall card on a short phone screen
       c.style.left = Math.round(x) + 'px'; c.style.top = Math.round(y) + 'px';
       b.card = c; b.box = { x: x, y: y, w: w, h: h };
-      var edgeX = b.dir < 0 && !mobile ? x + w : x;
-      b.conn = el('path', { 'class': 'connector', d: 'M' + f1(ex + b.dir * 6) + ' ' + f1(b.E.y) + 'L' + f1(edgeX) + ' ' + f1(clamp(b.E.y, y + 18, y + h - 18)) }, connLayer);
+      var edgeX = below ? clamp(ex, x + 18, x + w - 18) : side && mobile ? x : b.dir < 0 ? x + w : x;
+      var y0 = below ? y : y + 18, y1 = below ? y : y + h - 18;
+      b.conn = el('path', { 'class': 'connector', d: 'M' + f1(ex + b.dir * 6) + ' ' + f1(b.E.y) + 'L' + f1(edgeX) + ' ' + f1(clamp(b.E.y, y0, y1)) }, connLayer);
       b.conn.style.opacity = 0;
-      b.edge = { x: edgeX, y0: y + 18, y1: y + h - 18 };
+      b.edge = { x: edgeX, y0: y0, y1: y1 };
     });
     // The seed's own card, shown while the seed opens and germinates
     seedCard = null;
@@ -376,11 +414,11 @@
       var sc0 = seedItem.cloneNode(true);
       sc0.classList.add('project');
       [].forEach.call(sc0.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
-      var sw = mobile ? W - 28 : Math.round(clamp(W * 0.27, 280, 340));
+      var sw = mobile ? Math.min(460, W - 28 - sl - sr) : Math.round(clamp(W * 0.27, 280, 340));
       sc0.style.width = sw + 'px';
       cardsLayer.appendChild(sc0);
       var shh = sc0.offsetHeight;
-      var sx = mobile ? 14 : cx + 70, sy = mobile ? navH + 16 : clamp(g - shh - 60, navH + 12, H - shh - 14);
+      var sx = mobile ? 14 + sl : cx + 70, sy = mobile ? navH + 16 : clamp(g - shh - 60, navH + 12, H - shh - 14);
       sc0.style.left = Math.round(sx) + 'px'; sc0.style.top = Math.round(sy) + 'px';
       seedCard = sc0;
     }
@@ -390,7 +428,7 @@
       b.under = branches.map(function (o) {
         if (!o.box) return 0;
         var lx = b.E.x + dxFinal, ly = b.E.y;
-        var x0 = mobile ? lx : (b.dir < 0 ? lx - 240 : lx), x1 = mobile ? lx + 40 : x0 + 240;
+        var lw = mobile || below ? 40 : 240, x0 = b.dir < 0 ? lx - lw : lx, x1 = x0 + lw;
         return (x1 > o.box.x - 8 && x0 < o.box.x + o.box.w + 8 && ly > o.box.y - 22 && ly < o.box.y + o.box.h + 22) ? 1 : 0;
       });
     });
@@ -398,8 +436,11 @@
     // Camera scale for the mature plant, leaving room for the contact invitation above it
     finaleH = animated ? finale.offsetHeight : 0;
     finaleBot = animated ? finale.offsetTop + finaleH : 0;
-    var room = animated ? navH + Math.max(18, H * 0.06) + finaleH + (mobile ? 16 : 28) : 0;
+    // (plus room for the crown's foliage, which reaches a little above the branch tips)
+    var room = animated ? navH + Math.max(18, H * 0.06) + finaleH + (mobile ? 30 : 60) : 0;
+    if (side) room = navH + 16;   // the invitation sits beside the plant, not above it
     sE = animated ? clamp((g - room) / (g - topY + 34), 0.42, 1) : 1;
+    if (side && mobile) sE = 0.8;
 
     // Hand the scene's geometry to the optional 3D renderer (assets/plant3d.js)
     api.scene = { W: W, H: H, g: g, cx: cx, mobile: mobile, topY: topY, stem: stem, rootMain: rootMain, rootlets: rootlets,
@@ -481,7 +522,7 @@
     var dx = animated ? dxFinal * eio(k(u, A + B * 0.6, S0 - 0.1)) : dxFinal;
     var fin = animated ? eio(k(u, END + 0.05, END + 0.6)) : 0;
     var s = 1 - (1 - sE) * fin;
-    var tx = dx + cx * (1 - s), ty = g * (1 - s);
+    var tx = dx + dxSide * fin + cx * (1 - s), ty = g * (1 - s);
     var camStr = 'translate(' + f1(tx) + ' ' + f1(ty) + ') scale(' + s.toFixed(4) + ')';
     if (camStr !== lastCam) { cam.setAttribute('transform', camStr); lastCam = camStr; }
     var three = api.r3 && animated;
@@ -494,11 +535,12 @@
     branches.forEach(function (b, i) {
       var s0 = S0 + i * P, lv;
       if (!animated) lv = 1;
-      else if (mobile) lv = k(u, s0 + 0.3, s0 + 0.42) * (1 - fv);   // on phones the closing screen is too small for 17 markers
+      else if (mobile || below) lv = k(u, s0 + 0.3, s0 + 0.42) * (1 - fv);   // on phones the closing screen is too small for 17 markers
+      else if (side) lv = k(u, s0 + P - 0.16, s0 + P + 0.04) * (1 - fin);   // too little height for all markers beside the invitation
       else lv = Math.max(k(u, s0 + P - 0.16, s0 + P + 0.04), fin);
       var hide = 0;
       for (var j = 0; j < vis.length; j++) if (b.under[j] && j !== i) hide = Math.max(hide, vis[j]);
-      if (!mobile && vis[i] > 0) hide = Math.max(hide, vis[i]);
+      if (!mobile && !below && vis[i] > 0) hide = Math.max(hide, vis[i]);
       lv *= 1 - hide;
       var lab = b.label, X = 0, Y = 0;
       if (lv > 0.01) {
@@ -507,18 +549,29 @@
         if (fv > 0 && Y < finaleBot + 16) lv *= 1 - fv;   // the closing invitation takes the top of the screen
       }
       if (lv <= 0.01) { if (lab.style.visibility !== 'hidden') { lab.style.visibility = 'hidden'; lab.classList.remove('live'); } return; }
-      shown.push({ b: b, lab: lab, lv: lv, X: X, Y: Y, side: mobile ? 1 : b.dir });
+      shown.push({ b: b, lab: lab, lv: lv, X: X, Y: Y, side: b.dir });
     });
     // Keep markers on the same side from sitting on top of each other
+    // On short screens there is not room for every marker: the oldest (lowest) ones step aside so none slides under the header
     [-1, 1].forEach(function (side) {
       var col = shown.filter(function (o) { return o.side === side; }).sort(function (a, c) { return c.Y - a.Y; });
-      for (var j = 1; j < col.length; j++) if (col[j - 1].Y - col[j].Y < 25) col[j].Y = col[j - 1].Y - 25;
+      col.forEach(function (o) { o.Y0 = o.Y; });
+      for (;;) {
+        for (var j = 1; j < col.length; j++) col[j].Y = col[j - 1].Y - col[j].Y0 < 25 ? col[j - 1].Y - 25 : col[j].Y0;
+        if (!col.length || col[col.length - 1].Y >= navH + 18) break;
+        col.shift().drop = true;
+      }
+    });
+    shown = shown.filter(function (o) {
+      if (!o.drop) return true;
+      if (o.lab.style.visibility !== 'hidden') { o.lab.style.visibility = 'hidden'; o.lab.classList.remove('live'); }
+      return false;
     });
     shown.forEach(function (o) {
-      var lab = o.lab, left = o.b.dir < 0 && !mobile;
+      var lab = o.lab, left = o.b.dir < 0;
       lab.style.visibility = 'visible';
       lab.style.opacity = o.lv.toFixed(3);
-      lab.style.transform = 'translate3d(' + f1(left ? o.X - 16 * s : o.X + 14 * s) + 'px,' + f1(o.Y) + 'px,0) translate(' + (left ? '-100%' : '0') + ',-50%)';
+      lab.style.transform = 'translate3d(' + f1(left ? Math.max(o.X - 16 * s, (lab._w || (lab._w = lab.offsetWidth)) + 4 + sl) : Math.min(o.X + 14 * s, W - 4 - sr - (lab._w || (lab._w = lab.offsetWidth)))) + 'px,' + f1(o.Y) + 'px,0) translate(' + (left ? '-100%' : '0') + ',-50%)';
       lab.classList.toggle('live', o.lv > 0.6);
     });
 
