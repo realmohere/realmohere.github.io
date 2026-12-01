@@ -56,6 +56,12 @@ def placeholder(what):
     return f'<p class="todo"><strong>Placeholder.</strong> {E(what)}</p>'
 
 
+def store_badge(href, p, key):
+    """Apple's official 'Download on the App Store' badge (assets/badges/), unmodified, in place of a text button."""
+    return (f'<a class="get-app-store" href="{E(href)}" target="_blank" rel="noopener" data-goatcounter-click="download-{p["slug"]}-{E(key)}">'
+            '<img src="../assets/badges/app-store-en.svg" width="162" height="54" alt="Download on the App Store"></a>')
+
+
 def downloads_block(p, heading='h2', hid=None):
     """'Get the app' block: one row per device, one button each. Empty when the project has no downloads."""
     dl = p.get('downloads')
@@ -76,7 +82,7 @@ def downloads_block(p, heading='h2', hid=None):
                      f' <span aria-hidden="true">→</span></a></p>') if it.get('help') else ''
         rows.append(f'''<li class="dl-row">
           <h3>{E(it["platform"])}</h3>
-          <p><a class="btn primary dl-btn" href="{E(href)}"{' download' if is_file else ''} data-goatcounter-click="download-{p["slug"]}-{E(key)}">{E(button)}</a></p>
+          <p>{store_badge(href, p, key) if it.get('store_href') and 'apps.apple.com' in href else f'<a class="btn primary dl-btn" href="{E(href)}"' + (' download' if is_file else '') + f' data-goatcounter-click="download-{p["slug"]}-{E(key)}">{E(button)}</a>'}</p>
           {extra}<p class="dl-note">{E(it["note"])}</p>{help_link}
         </li>''')
     intro = f'<p class="dl-intro">{E(dl["intro"])}</p>' if dl.get('intro') else ''
@@ -125,6 +131,7 @@ def detail_page(p, i):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6840087845">
 <title>{E(p["title"])} | Mohammadhossein Mohammadi</title>
 <meta name="description" content="{E(desc)}">
 <meta name="author" content="Mohammadhossein Mohammadi">
@@ -151,6 +158,7 @@ def detail_page(p, i):
 <link rel="preload" href="../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/download.css">
 <script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>
 <body class="detail">
@@ -238,6 +246,7 @@ def apps_page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6840087845">
 <title>Apps | Mohammadhossein Mohammadi</title>
 <meta name="description" content="{E(desc)}">
 <meta name="author" content="Mohammadhossein Mohammadi">
@@ -259,6 +268,7 @@ def apps_page():
 <link rel="preload" href="../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/download.css">
 <script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>
 <body class="detail">
