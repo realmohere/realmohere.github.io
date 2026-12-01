@@ -56,6 +56,39 @@ def placeholder(what):
     return f'<p class="todo"><strong>Placeholder.</strong> {E(what)}</p>'
 
 
+def downloads_block(p, heading='h2', hid=None):
+    """'Get the app' block: one row per device, one button each. Empty when the project has no downloads."""
+    dl = p.get('downloads')
+    if not dl:
+        return ''
+    hid = hid or f'get-{p["slug"]}'
+    rows = []
+    for it in dl['items']:
+        key = it.get('track', it['platform'].lower())
+        if it.get('store_href'):
+            # The real store link wins once it exists (for example the App Store after Apple's review).
+            href, button, extra = it['store_href'], it.get('store_button', 'Get it on the App Store'), ''
+        else:
+            href, button = it['href'], it['button']
+            extra = f'<p class="dl-store">{E(it["store"])}</p>' if it.get('store') else ''
+        is_file = href.endswith('.apk')
+        help_link = (f'<p><a class="dl-help" href="{E(it["help"]["href"])}">{E(it["help"]["text"])}'
+                     f' <span aria-hidden="true">→</span></a></p>') if it.get('help') else ''
+        rows.append(f'''<li class="dl-row">
+          <h3>{E(it["platform"])}</h3>
+          <p><a class="btn primary dl-btn" href="{E(href)}"{' download' if is_file else ''} data-goatcounter-click="download-{p["slug"]}-{E(key)}">{E(button)}</a></p>
+          {extra}<p class="dl-note">{E(it["note"])}</p>{help_link}
+        </li>''')
+    intro = f'<p class="dl-intro">{E(dl["intro"])}</p>' if dl.get('intro') else ''
+    return f'''<section class="dl" aria-labelledby="{hid}">
+      <{heading} id="{hid}">Get {E(p["title"])}</{heading}>
+      {intro}
+      <ul class="dl-list">
+        {"".join(rows)}
+      </ul>
+    </section>'''
+
+
 def detail_page(p, i):
     d = p['detail']
     prev_p = projects[i - 1] if i > 0 else None
@@ -72,6 +105,7 @@ def detail_page(p, i):
     nav += (f'<a class="next" href="{next_p["slug"]}.html"><span>Next</span>{E(next_p["title"])}</a>' if next_p else '<span></span>')
     nav += '</nav>'
     desc = p['summary']
+    dlb = ('\n    ' + downloads_block(p)) if p.get('downloads') else ''
     ld = json.dumps({
         '@context': 'https://schema.org', '@type': 'CreativeWork', 'name': p['title'],
         'description': desc, 'url': f'{SITE}projects/{p["slug"]}.html',
@@ -123,7 +157,7 @@ def detail_page(p, i):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
   <a class="mark" href="../">Mo Mohammadi</a>
-  <nav class="nav" aria-label="Site"><a href="../#projects">All projects</a><a href="../#contact">Contact</a></nav>
+  <nav class="nav" aria-label="Site"><a href="../#projects">All projects</a><a href="../apps/">Apps</a><a href="../#contact">Contact</a></nav>
 </div></header>
 <main id="main" class="d-wrap">
   <p class="d-back"><a href="../#projects"><span aria-hidden="true">←</span> All projects</a></p>
@@ -134,7 +168,7 @@ def detail_page(p, i):
       <p class="d-lede">{E(desc)}</p>
       <dl class="d-facts"><div><dt>My role</dt><dd>{E(p["role"])}</dd></div>{f'<div><dt>Outcome</dt><dd>{E(p["outcome"])}</dd></div>' if p.get('outcome') else ''}</dl>
       <ul class="d-tags" aria-label="Topics">{tags}</ul>
-    </header>
+    </header>{dlb}
     <figure class="d-fig"><img src="../{E(im["src"])}" width="{im.get("width", 800)}" height="{im.get("height", 450)}" alt="{E(im["alt"])}">{note}</figure>
     {sec("The problem", "problem", "What problem or question started this project, in two or three sentences.")}
     {sec("Approach", "approach", "How the work was done.")}
@@ -191,6 +225,67 @@ story = data.get('story') or [{'project': p['slug']} for p in projects]
 replace_block(os.path.join(ROOT, 'index.html'), '\n'.join(story_item(s, i) for i, s in enumerate(story)), marker='STORY')
 for i, p in enumerate(projects):
     open(os.path.join(ROOT, 'projects', p['slug'] + '.html'), 'w', encoding='utf-8').write(detail_page(p, i))
+# The apps page (apps/index.html): every project that has "downloads" in projects.json, in the same order.
+def apps_page():
+    apps = [p for p in projects if p.get('downloads')]
+    blocks = '\n'.join(f'''  <article class="app" id="{p["slug"]}">
+    {downloads_block(p, hid=f'app-{p["slug"]}')}
+    <p class="app-about">{E(p["summary"])} <a href="../projects/{p["slug"]}.html">About {E(p["title"])} <span aria-hidden="true">→</span></a></p>
+  </article>''' for p in apps)
+    desc = 'Download the apps Mo Mohammadi makes, for Android, iPhone and Mac.'
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apps | Mohammadhossein Mohammadi</title>
+<meta name="description" content="{E(desc)}">
+<meta name="author" content="Mohammadhossein Mohammadi">
+<link rel="canonical" href="{SITE}apps/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apps | Mohammadhossein Mohammadi">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{SITE}apps/">
+<meta property="og:site_name" content="Mohammadhossein Mohammadi">
+<meta property="og:image" content="{SITE}og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#F4F1E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131915" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
+</head>
+<body class="detail">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <a class="mark" href="../">Mo Mohammadi</a>
+  <nav class="nav" aria-label="Site"><a href="../#projects">All projects</a><a class="active" href="./" aria-current="page">Apps</a><a href="../#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="d-wrap">
+  <header class="d-head">
+    <h1>Apps</h1>
+    <p class="d-lede">Apps I make. Free to download. Pick your device and tap the button.</p>
+  </header>
+{blocks}
+</main>
+<footer class="foot"><span>© Mohammadhossein Mohammadi</span><a href="../">momohammadi.nl</a></footer>
+<script src="../assets/keep-place.js" defer></script>
+<script data-goatcounter="https://realmohere.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
+'''
+
+
+os.makedirs(os.path.join(ROOT, 'apps'), exist_ok=True)
+open(os.path.join(ROOT, 'apps', 'index.html'), 'w', encoding='utf-8').write(apps_page())
+
+
 def lastmod(slug):
     # Date of the last commit that touched this project's page or its data; today if not committed yet.
     import subprocess, datetime
@@ -201,5 +296,6 @@ def lastmod(slug):
         out = ''
     return out or datetime.date.today().isoformat()
 urls = '\n'.join(f'  <url><loc>{SITE}projects/{p["slug"]}.html</loc><lastmod>{lastmod(p["slug"])}</lastmod></url>' for p in projects)
+urls += f'\n  <url><loc>{SITE}apps/</loc><lastmod>{lastmod("../apps/index")}</lastmod></url>'
 replace_block(os.path.join(ROOT, 'sitemap.xml'), urls)
 print(f'Built {len(projects)} projects.')

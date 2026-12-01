@@ -131,10 +131,10 @@
       "slug": "meetout",
       "title": "Meetout",
       "year": "2026",
-      "status": "In development",
+      "status": "Early release",
       "role": "Product owner: defined the product, its rules and safety features, and built it with AI coding tools",
       "summary": "An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets. References after each meetup build trust.",
-      "outcome": "In development, not public yet.",
+      "outcome": "Live as a web app and an Android app around Oss. The iPhone app is in Apple review.",
       "tags": [
         "Product design",
         "React",
@@ -150,7 +150,38 @@
         "problem": "Meeting new people in a smaller town like Oss is hard once you are past school or university. There are few easy, low-pressure ways to join a few others for something small nearby.",
         "approach": "A mobile-first web app with an Android version. Someone posts a hangout at a public spot, others ask to join, and the host accepts or declines. The group chats live, and after meeting up people leave references with descriptive tags. Safety is built in: an 18+ check, public meeting spots, and negative tags that only the person concerned can see. The launch version runs on Firebase with phone sign-in and data stored in the Netherlands.",
         "contribution": "I defined the product, its rules and safety features, and built it with AI coding tools.",
-        "outcome": "In development. The launch version runs on Firebase and is not public yet."
+        "outcome": "The launch version runs on Firebase, with data stored in the Netherlands. You can use it as a web app or install the Android app now. The iPhone app is in Apple review."
+      },
+      "downloads": {
+        "intro": "Free. Pick your device.",
+        "items": [
+          {
+            "platform": "Android",
+            "button": "Download for Android",
+            "href": "https://meetout-db3f1.web.app/download/meetout.apk",
+            "track": "android",
+            "note": "This downloads the app file (.apk). Meetout is not on Google Play yet, so your phone asks you to allow the install once.",
+            "help": {
+              "text": "Install help, step by step",
+              "href": "https://meetout-db3f1.web.app/download/"
+            }
+          },
+          {
+            "platform": "iPhone and iPad",
+            "button": "Open Meetout in Safari",
+            "href": "https://meetout-db3f1.web.app/",
+            "track": "ios",
+            "store": "Coming soon to the App Store. Apple is reviewing it now.",
+            "note": "Until then, open Meetout in Safari. Tap Share, then Add to Home Screen. It opens like an app."
+          },
+          {
+            "platform": "Mac",
+            "button": "Open Meetout on your Mac",
+            "href": "https://meetout-db3f1.web.app/",
+            "track": "mac",
+            "note": "Open it in Safari. Choose File, then Add to Dock. It opens in its own window, like an app."
+          }
+        ]
       }
     },
     {

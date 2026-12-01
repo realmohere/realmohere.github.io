@@ -88,7 +88,8 @@
   <a class="mark" href="#top">Mo Mohammadi</a>
   <nav class="nav" aria-label="Sections">
     <a class="opt-s" href="#about">About</a>
-    <a href="#projects">Projects</a>
+    <a class="opt-xs" href="#projects">Projects</a>
+    <a href="apps/">Apps</a>
     <a class="opt" href="#experience">Experience</a>
     <a class="opt" href="#education">Education</a>
     <a href="#contact">Contact</a>
@@ -106,7 +107,7 @@
       <div class="prose">
         <p class="eyebrow">Engineering · Economics · Energy</p>
         <h1 id="name">Mohammadhossein Mohammadi <span class="aka">Mo, for short</span></h1>
-        <p class="intro">A mechanical engineer with an M.A. in Philosophy, Politics &amp; Economics. I work where technology, policy and markets meet: sustainability, the energy transition and international business development. Based in the 's-Hertogenbosch area, the Netherlands.</p>
+        <p class="intro">A mechanical engineer with an M.A. in Philosophy, Politics &amp; Economics. I work where technology, policy and markets meet: sustainability, the energy transition and international business development. Based in the 's-Hertogenbosch area, the Netherlands, and allowed to work here without visa sponsorship.</p>
         <div class="actions">
           <a class="btn primary" id="explore" href="#grow" data-goatcounter-click="hero-explore">Watch my story grow</a>
           <a class="btn" href="#contact" data-goatcounter-click="hero-contact">Contact</a>
@@ -324,11 +325,11 @@
       <article class="pcard">
         <div class="pcard-media"><img src="projects/img/meetout.svg" width="800" height="450" alt="Line illustration of map pins connected by a dotted path with chat bubbles" decoding="async" loading="lazy"><span class="badge">Illustration</span></div>
         <div class="pcard-body">
-        <p class="pcard-meta"><span class="num">06</span><span>2026</span><span class="status">In development</span></p>
+        <p class="pcard-meta"><span class="num">06</span><span>2026</span><span class="status">Early release</span></p>
         <h3 class="pcard-title">Meetout</h3>
         <p class="pcard-role"><span class="k">Role</span> Product owner: defined the product, its rules and safety features, and built it with AI coding tools</p>
         <p class="pcard-desc">An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets. References after each meetup build trust.</p>
-        <p class="pcard-outcome"><span class="k">Outcome</span> In development, not public yet.</p>
+        <p class="pcard-outcome"><span class="k">Outcome</span> Live as a web app and an Android app around Oss. The iPhone app is in Apple review.</p>
         <a class="pcard-link" href="projects/meetout.html" data-goatcounter-click="project-meetout">View project<span class="vh">: Meetout</span> <span aria-hidden="true">→</span></a>
         </div>
       </article>
@@ -466,11 +467,11 @@
       <article class="pcard" aria-labelledby="t-meetout">
         <div class="pcard-media"><img src="projects/img/meetout.svg" width="800" height="450" alt="Line illustration of map pins connected by a dotted path with chat bubbles" decoding="async" loading="lazy"><span class="badge">Illustration</span></div>
         <div class="pcard-body">
-        <p class="pcard-meta"><span class="num">06</span><span>2026</span><span class="status">In development</span></p>
+        <p class="pcard-meta"><span class="num">06</span><span>2026</span><span class="status">Early release</span></p>
         <h3 class="pcard-title" id="t-meetout">Meetout</h3>
         <p class="pcard-role"><span class="k">Role</span> Product owner: defined the product, its rules and safety features, and built it with AI coding tools</p>
         <p class="pcard-desc">An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets. References after each meetup build trust.</p>
-        <p class="pcard-outcome"><span class="k">Outcome</span> In development, not public yet.</p>
+        <p class="pcard-outcome"><span class="k">Outcome</span> Live as a web app and an Android app around Oss. The iPhone app is in Apple review.</p>
         <a class="pcard-link" href="projects/meetout.html" data-goatcounter-click="project-meetout">View project<span class="vh">: Meetout</span> <span aria-hidden="true">→</span></a>
         </div>
       </article>
@@ -652,7 +653,7 @@
     <div class="label"><b>07</b> · Contact</div>
     <div>
       <h2>Contact Mohammadhossein Mohammadi</h2>
-      <p class="lead">Open to roles in international business development, technology and energy policy, engineering and the energy transition. I'm based in the 's&#8209;Hertogenbosch area and authorised to work in the Netherlands. The quickest way to reach me is email.</p>
+      <p class="lead">Open to roles in international business development, technology and energy policy, engineering and the energy transition. I'm based in the 's&#8209;Hertogenbosch area and authorised to work in the Netherlands; no visa sponsorship required. The quickest way to reach me is email.</p>
       <div class="contact-row">
         <p class="contact-big"><a href="mailto:contact@momohammadi.nl" id="email" data-goatcounter-click="contact-email-link" data-goatcounter-title="Clicked email address">contact@momohammadi.nl</a></p>
         <button class="copy" id="copy" type="button" data-goatcounter-click="contact-copy-email" data-goatcounter-title="Copied email address">Copy email</button>
@@ -690,7 +691,7 @@
 
   // Header border, back-to-top and active nav link
   var top = document.querySelector('.top'), toTop = document.getElementById('toTop'), grow = document.getElementById('grow');
-  var links = [].slice.call(document.querySelectorAll('.nav a'));
+  var links = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));   // in-page sections only (not Apps, a separate page)
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var ticking = false;
   function onScroll() {
