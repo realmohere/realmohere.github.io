@@ -134,7 +134,7 @@
       "status": "Early release",
       "role": "Product owner: defined the product, its rules and safety features, and built it with AI coding tools",
       "summary": "An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets. References after each meetup build trust.",
-      "outcome": "Live as a web app and an Android app around Oss. The iPhone app is in Apple review.",
+      "outcome": "Live on the App Store, as an Android app and as a web app.",
       "tags": [
         "Product design",
         "React",
@@ -150,7 +150,7 @@
         "problem": "Meeting new people in a smaller town like Oss is hard once you are past school or university. There are few easy, low-pressure ways to join a few others for something small nearby.",
         "approach": "A mobile-first web app with an Android version. Someone posts a hangout at a public spot, others ask to join, and the host accepts or declines. The group chats live, and after meeting up people leave references with descriptive tags. Safety is built in: an 18+ check, public meeting spots, and negative tags that only the person concerned can see. The launch version runs on Firebase with phone sign-in and data stored in the Netherlands.",
         "contribution": "I defined the product, its rules and safety features, and built it with AI coding tools.",
-        "outcome": "The launch version runs on Firebase, with data stored in the Netherlands. You can use it as a web app or install the Android app now. The iPhone app is in Apple review."
+        "outcome": "The launch version runs on Firebase, with data stored in the Netherlands. You can get it from the App Store, install the Android app, or use it as a web app."
       },
       "downloads": {
         "intro": "Free. Pick your device.",
@@ -168,11 +168,11 @@
           },
           {
             "platform": "iPhone and iPad",
-            "button": "Open Meetout in Safari",
-            "href": "https://meetout-db3f1.web.app/",
+            "button": "Download on the App Store",
+            "href": "https://apps.apple.com/nl/app/id6840087845",
             "track": "ios",
-            "store": "Coming soon to the App Store. Apple is reviewing it now.",
-            "note": "Until then, open Meetout in Safari. Tap Share, then Add to Home Screen. It opens like an app."
+            "note": "Free on the App Store, for iPhone and iPad.",
+            "store_href": "https://apps.apple.com/nl/app/id6840087845"
           },
           {
             "platform": "Mac",

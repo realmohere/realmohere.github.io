@@ -12,7 +12,7 @@
 .get-app-android { min-height: 54px; padding: 0 26px; font-size: 1.0625rem; font-weight: 600; }
 .get-app-small { margin: 20px 0 0; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
 .get-app-lang { margin: 4px 0 0; }
-.get-app-lang a { display: inline-flex; align-items: center; min-height: 48px; font-size: .9375rem; font-weight: 500; color: var(--forest); }
+.get-app-lang a { display: inline-flex; align-items: center; gap: .35em; min-height: 48px; font-size: .9375rem; font-weight: 500; color: var(--forest); }
 .get-app a:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
 /* Phones held upright: the two buttons stack, one per row. */
 @media (max-width: 479px) {
