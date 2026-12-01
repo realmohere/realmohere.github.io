@@ -91,6 +91,7 @@ def detail_page(p, i):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6840087845">
 <title>{E(p["title"])} | Mohammadhossein Mohammadi</title>
 <meta name="description" content="{E(desc)}">
 <meta name="author" content="Mohammadhossein Mohammadi">
