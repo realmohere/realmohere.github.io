@@ -293,3 +293,24 @@ ul.what { padding-left: 1.1em; display: grid; gap: 6px; }
 .plant-label .n { width: auto; min-width: 26px; padding: 0 7px; }
 .pcard-mile .pcard-meta .num { letter-spacing: .02em; }
 .story-list[hidden] { display: none; }
+
+/* Get the app (project pages and /apps/). Plain words, big buttons, no all caps: ADHD and dyslexia friendly. */
+.dl { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 0 0 40px; }
+.dl > h2 { font-size: 1.5rem; margin: 0 0 4px; }
+.dl-intro { margin: 0 0 8px; color: var(--muted); }
+.dl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.dl-row { padding: 16px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.dl-row:first-child { border-top: 0; }
+.dl-row h3 { font: 600 1.0625rem/1.4 var(--sans); letter-spacing: 0; margin: 0; }
+.dl-row p { margin: 0; max-width: 60ch; line-height: 1.6; }
+.dl-btn { min-height: 52px; padding: 0 24px; font-size: 1.0625rem; font-weight: 600; }
+.dl-note, .dl-store { font-size: 1rem; color: var(--muted); }
+.dl-store { color: var(--fg); }
+.dl-help { display: inline-block; padding: 12px 0; font-weight: 500; }
+@media (min-width: 720px) {
+  .dl-row { grid-template-columns: 170px minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .dl-row h3 { grid-row: span 4; padding-top: 12px; }
+}
+.app { margin-top: 8px; }
+.app .dl { margin-bottom: 12px; }
+.app-about { margin: 0 0 40px; color: var(--muted); max-width: 62ch; }
