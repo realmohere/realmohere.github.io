@@ -98,7 +98,7 @@
   }
 
   // ---- Scene state (rebuilt on resize) ----
-  var W, H, g, mobile, cx, dxFinal, topY, navH, sE, defs, cam, maskN;
+  var W, H, g, mobile, cx, dxFinal, topY, navH, sE, defs, cam, maskN, sl = 0, sr = 0, side = false, dxSide = 0;
   var finaleBot = 0, apex, stemW, plantShadow, seed, rootMain, rootlets, stem, shootFrac, cotys, stemLeaves, branches, finaleH;
   var trackTop = 0, Hs = 1, uD = -1, raf = 0, lastCam = '';
 
@@ -204,9 +204,20 @@
     } };
   }
 
+  // Notch and camera-cutout space on each side (non-zero mostly on phones held sideways)
+  function insets() {
+    var p = document.createElement('div');
+    p.style.cssText = 'position:absolute;visibility:hidden;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)';
+    stage.appendChild(p);
+    var cs = getComputedStyle(p), r = [parseFloat(cs.paddingLeft) || 0, parseFloat(cs.paddingRight) || 0];
+    stage.removeChild(p);
+    return r;
+  }
+
   function build() {
     W = stage.clientWidth; navH = 60;
     mobile = W < 760;
+    var ins = insets(); sl = ins[0]; sr = ins[1];
     if (animated) {
       H = stage.clientHeight;
     } else {
@@ -220,7 +231,13 @@
     g = Math.round(H * (mobile ? 0.9 : 0.87));
     if (!animated) g = H - 46;
     cx = Math.round(W / 2);
-    dxFinal = mobile ? 34 - cx : 0;
+    dxFinal = mobile ? 34 + sl - cx : 0;
+    // Short, wide screens (a phone on its side): the closing invitation becomes a side panel next to the plant
+    side = animated && H < 560 && W > H * 1.25;
+    dxSide = side && !mobile ? Math.round(W * 0.74 - cx) : 0;
+    grow.classList.toggle('is-side', side);
+    finale.style.left = side ? (mobile ? Math.round(cx + dxFinal + 76) : 0) + 'px' : '';
+    finale.style.right = side && !mobile ? Math.round(W * 0.5) + 'px' : '';
     topY = animated ? navH + Math.max(26, H * 0.06) : 34;
 
     // Ground: a delicate line and a faint tonal change, outside the camera so it stays put
@@ -356,12 +373,12 @@
       c.querySelector('.pcard').removeAttribute('aria-labelledby');
       [].forEach.call(c.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
       var ex = b.E.x + dxFinal;
-      var w = mobile ? Math.round(W - (ex + 12) - 14) : cardW;
+      var w = mobile ? Math.min(460, Math.round(W - (ex + 12) - 14 - sr)) : cardW;   // capped so lines stay short
       c.style.width = w + 'px';
       cardsLayer.appendChild(c);
       var h = c.offsetHeight;
       var x = mobile ? ex + 12 : (b.dir < 0 ? ex - 28 - w : ex + 28);
-      x = clamp(x, 14, W - 14 - w);
+      x = clamp(x, 14 + sl, W - 14 - sr - w);
       var y = Math.max(navH + 12, Math.min(b.E.y - h * 0.4, H - h - 14));   // never under the header, even for a tall card on a short phone screen
       c.style.left = Math.round(x) + 'px'; c.style.top = Math.round(y) + 'px';
       b.card = c; b.box = { x: x, y: y, w: w, h: h };
@@ -376,11 +393,11 @@
       var sc0 = seedItem.cloneNode(true);
       sc0.classList.add('project');
       [].forEach.call(sc0.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
-      var sw = mobile ? W - 28 : Math.round(clamp(W * 0.27, 280, 340));
+      var sw = mobile ? Math.min(460, W - 28 - sl - sr) : Math.round(clamp(W * 0.27, 280, 340));
       sc0.style.width = sw + 'px';
       cardsLayer.appendChild(sc0);
       var shh = sc0.offsetHeight;
-      var sx = mobile ? 14 : cx + 70, sy = mobile ? navH + 16 : clamp(g - shh - 60, navH + 12, H - shh - 14);
+      var sx = mobile ? 14 + sl : cx + 70, sy = mobile ? navH + 16 : clamp(g - shh - 60, navH + 12, H - shh - 14);
       sc0.style.left = Math.round(sx) + 'px'; sc0.style.top = Math.round(sy) + 'px';
       seedCard = sc0;
     }
@@ -399,6 +416,7 @@
     finaleH = animated ? finale.offsetHeight : 0;
     finaleBot = animated ? finale.offsetTop + finaleH : 0;
     var room = animated ? navH + Math.max(18, H * 0.06) + finaleH + (mobile ? 16 : 28) : 0;
+    if (side) room = navH + 16;   // the invitation sits beside the plant, not above it
     sE = animated ? clamp((g - room) / (g - topY + 34), 0.42, 1) : 1;
 
     // Hand the scene's geometry to the optional 3D renderer (assets/plant3d.js)
@@ -481,7 +499,7 @@
     var dx = animated ? dxFinal * eio(k(u, A + B * 0.6, S0 - 0.1)) : dxFinal;
     var fin = animated ? eio(k(u, END + 0.05, END + 0.6)) : 0;
     var s = 1 - (1 - sE) * fin;
-    var tx = dx + cx * (1 - s), ty = g * (1 - s);
+    var tx = dx + dxSide * fin + cx * (1 - s), ty = g * (1 - s);
     var camStr = 'translate(' + f1(tx) + ' ' + f1(ty) + ') scale(' + s.toFixed(4) + ')';
     if (camStr !== lastCam) { cam.setAttribute('transform', camStr); lastCam = camStr; }
     var three = api.r3 && animated;
@@ -495,6 +513,7 @@
       var s0 = S0 + i * P, lv;
       if (!animated) lv = 1;
       else if (mobile) lv = k(u, s0 + 0.3, s0 + 0.42) * (1 - fv);   // on phones the closing screen is too small for 17 markers
+      else if (side) lv = k(u, s0 + P - 0.16, s0 + P + 0.04) * (1 - fin);   // too little height for all markers beside the invitation
       else lv = Math.max(k(u, s0 + P - 0.16, s0 + P + 0.04), fin);
       var hide = 0;
       for (var j = 0; j < vis.length; j++) if (b.under[j] && j !== i) hide = Math.max(hide, vis[j]);
@@ -510,9 +529,20 @@
       shown.push({ b: b, lab: lab, lv: lv, X: X, Y: Y, side: mobile ? 1 : b.dir });
     });
     // Keep markers on the same side from sitting on top of each other
+    // On short screens there is not room for every marker: the oldest (lowest) ones step aside so none slides under the header
     [-1, 1].forEach(function (side) {
       var col = shown.filter(function (o) { return o.side === side; }).sort(function (a, c) { return c.Y - a.Y; });
-      for (var j = 1; j < col.length; j++) if (col[j - 1].Y - col[j].Y < 25) col[j].Y = col[j - 1].Y - 25;
+      col.forEach(function (o) { o.Y0 = o.Y; });
+      for (;;) {
+        for (var j = 1; j < col.length; j++) col[j].Y = col[j - 1].Y - col[j].Y0 < 25 ? col[j - 1].Y - 25 : col[j].Y0;
+        if (!col.length || col[col.length - 1].Y >= navH + 18) break;
+        col.shift().drop = true;
+      }
+    });
+    shown = shown.filter(function (o) {
+      if (!o.drop) return true;
+      if (o.lab.style.visibility !== 'hidden') { o.lab.style.visibility = 'hidden'; o.lab.classList.remove('live'); }
+      return false;
     });
     shown.forEach(function (o) {
       var lab = o.lab, left = o.b.dir < 0 && !mobile;
