@@ -240,7 +240,19 @@ def apps_page():
     {downloads_block(p, hid=f'app-{p["slug"]}')}
     <p class="app-about">{E(p["summary"])} <a href="../projects/{p["slug"]}.html">About {E(p["title"])} <span aria-hidden="true">→</span></a></p>
   </article>''' for p in apps)
-    desc = 'Download the apps Mo Mohammadi makes, for Android, iPhone and Mac.'
+    desc = 'Download the free apps Mohammadhossein Mohammadi (Mo) makes, for Android, iPhone and Mac.'
+    os_names = {'Android': 'Android', 'iPhone and iPad': 'iOS, iPadOS', 'Mac': 'macOS (web app)'}
+    ld = json.dumps([{
+        '@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': p['title'],
+        'description': p['summary'], 'url': f'{SITE}projects/{p["slug"]}.html',
+        'operatingSystem': ', '.join(os_names.get(it['platform'], it['platform']) for it in p['downloads']['items']),
+        **({'downloadUrl': it['href']} if (it := next((x for x in p['downloads']['items'] if x['platform'] == 'Android'), None)) else {}),
+        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
+        'author': {'@type': 'Person', '@id': f'{SITE}#mo', 'name': 'Mohammadhossein Mohammadi'},
+    } for p in apps] + [{
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Mohammadhossein Mohammadi', 'item': SITE},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Apps', 'item': f'{SITE}apps/'}]}], ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -257,7 +269,12 @@ def apps_page():
 <meta property="og:url" content="{SITE}apps/">
 <meta property="og:site_name" content="Mohammadhossein Mohammadi">
 <meta property="og:image" content="{SITE}og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammadhossein Mohammadi at his M.A. graduation, with his name and momohammadi.nl">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
