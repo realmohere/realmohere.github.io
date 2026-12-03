@@ -34,7 +34,7 @@ Engineering and tools:
 - GPT-based research assistant that identifies start-ups and organises contacts by country and city. Outcome: a working tool.
 
 Building now:
-- Meetout (2026, in development): mobile-first app for meeting new people around Oss through small public hangouts, with join requests, group chat and references after meeting. React, TypeScript, Firebase, Android. Status: in development, not public yet.
+- Meetout (2026, early release): mobile-first app for meeting new people around Oss through small public hangouts, with join requests, group chat and references after meeting. React, TypeScript, Firebase, Android. Status: live on the App Store, as an Android app and as a web app. Downloads: https://momohammadi.nl/apps/
 - Dogout (2026, in development): dog play dates in Noord-Brabant, starting in Oss; matches dogs by energy, size and play style. Built from the Meetout codebase, Dutch and English. Status: in development, not public yet.
 - Tend (2026, prototype): a no-shame, CBT-informed life game for adults with ADHD, run with a team of AI role agents. Status: a playable prototype for playtesting.
 - This website (2026, live): plain HTML on GitHub Pages with structured data, sitemap, Search Console/Bing, cookieless analytics. Status: live at momohammadi.nl.
