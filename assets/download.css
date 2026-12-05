@@ -22,7 +22,7 @@
 .get-app-progress li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: calc(.5em + 14px); bottom: -14px; width: 2px; background: var(--line); }
 .get-app-progress li.is-now::before { background: var(--terra); box-shadow: 0 0 0 4px color-mix(in oklab, var(--terra) 25%, transparent); }
 .get-app-step { display: inline-block; margin-right: .4em; padding: 1px 9px; border-radius: 999px; font-size: .875rem; font-weight: 600; line-height: 1.6; background: var(--soft); color: var(--muted); }
-.is-now .get-app-step { background: color-mix(in oklab, var(--terra) 18%, transparent); color: var(--terra-ink); }
+.is-now .get-app-step { background: color-mix(in oklab, var(--terra) 10%, transparent); color: var(--terra-ink); }
 .get-app-line + .get-app-h { margin-top: 20px; }
 .get-app a:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
 /* Phones held upright: the two buttons stack, one per row. */
