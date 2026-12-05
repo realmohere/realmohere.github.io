@@ -274,7 +274,16 @@ ul.what { padding-left: 1.1em; display: grid; gap: 6px; }
 .d-cta p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
-@media print { .top, .to-top, .scroll-hint, .plant, .scene-cards, .scene-labels, .finale { display: none !important; } .stage { height: auto; } .hero { position: static; } }
+@media print {
+  /* A clean printout or PDF for recruiters: no animation stage, no on-screen controls, no page-split cards */
+  .top, .to-top, .skip, .grow, .actions, .filters, .copy, #theme, .pcard-media, .scroll-hint { display: none !important; }
+  body { background: #fff; color: #000; }
+  .timeline > li.out { display: grid !important; }
+  .pcard, .timeline > li, figure, .stat { break-inside: avoid; }
+  h1, h2, h3, .label { break-after: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; word-break: break-all; }
+  @page { margin: 16mm 14mm; }
+}
 .grow.is-static .skipanim, .grow.is-static .scroll-hint { display: none; }
 /* 3D plant (assets/plant3d.js): the canvas replaces the flat drawing, the dotted card lines stay */
 .plant3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
