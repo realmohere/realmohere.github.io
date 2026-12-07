@@ -8,6 +8,7 @@
       "status": "M.A. thesis",
       "role": "Author, written with Duisburg Business & Innovation GmbH",
       "summary": "How policy, institutions, incentives and cooperation shape the move from linear to circular production in post-industrial Duisburg, compared with Amsterdam and Singapore.",
+      "meta": "How policy, institutions, incentives and cooperation shape the move from linear to circular production in Duisburg, compared with Amsterdam and Singapore.",
       "outcome": "Completed as part of the M.A. in Philosophy, Politics & Economics.",
       "tags": [
         "Circular economy",
@@ -33,6 +34,7 @@
       "status": "Team case study, VU Amsterdam",
       "role": "Team member, with an equal share of the analysis and strategy work",
       "summary": "A citizen energy cooperative had sold 20% of the shares in a roughly 400-panel solar roof, and needed 70% before it could be built. We worked out why, and how to close the gap.",
+      "meta": "A citizen energy cooperative had sold 20% of the shares in a roughly 400-panel solar roof but needed 70% to build. We worked out why and how to close the gap.",
       "outcome": "A case report with a campaign, buy-in strategy and co-creation plan.",
       "tags": [
         "Energy transition",
@@ -83,6 +85,7 @@
       "status": "Personal tools",
       "role": "Designed and built them",
       "summary": "Python pipelines that check online sources on a schedule, score new items with AI, draft tailored documents and wait for a human approval before anything is sent.",
+      "meta": "Python pipelines that check online sources on a schedule, score new items with AI, draft tailored documents and wait for human approval before sending.",
       "outcome": "In personal use, with human approval before anything is sent.",
       "tags": [
         "Python",
@@ -134,6 +137,7 @@
       "status": "Early release",
       "role": "Product owner: defined the product, its rules and safety features, and built it with AI coding tools",
       "summary": "An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets. References after each meetup build trust.",
+      "meta": "An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets.",
       "outcome": "Live on the App Store, as an Android app and as a web app.",
       "tags": [
         "Product design",
@@ -191,6 +195,7 @@
       "status": "In development",
       "role": "Product owner, adapting the Meetout codebase to a new audience",
       "summary": "Dog play dates in Noord-Brabant, starting in Oss. Owners make a profile for their dog, get matched with dogs of similar energy, size and play style, and plan open or private play dates.",
+      "meta": "Dog play dates in Noord-Brabant, starting in Oss: owners make a profile for their dog, get matched with similar dogs, and plan open or private play dates.",
       "outcome": "In development, not public yet.",
       "tags": [
         "Product design",
@@ -243,6 +248,7 @@
       "status": "Live",
       "role": "Designed and built it",
       "summary": "My personal site, written as plain HTML and hosted free on GitHub Pages, with structured data for search engines and AI assistants and cookieless visitor statistics.",
+      "meta": "My personal site, written as plain HTML on GitHub Pages, with structured data for search engines and AI assistants and cookieless visitor statistics.",
       "outcome": "Live at momohammadi.nl, verified in Google Search Console and imported into Bing.",
       "tags": [
         "Web design",

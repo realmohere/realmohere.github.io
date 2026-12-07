@@ -110,11 +110,11 @@ def detail_page(p, i):
     nav += (f'<a class="prev" href="{prev_p["slug"]}.html"><span>Previous</span>{E(prev_p["title"])}</a>' if prev_p else '<span></span>')
     nav += (f'<a class="next" href="{next_p["slug"]}.html"><span>Next</span>{E(next_p["title"])}</a>' if next_p else '<span></span>')
     nav += '</nav>'
-    desc = p['summary']
+    desc = p.get('meta') or p['summary']  # search snippet; 'meta' is an optional shorter summary (<= 160 chars)
     dlb = ('\n    ' + downloads_block(p)) if p.get('downloads') else ''
     ld = json.dumps({
         '@context': 'https://schema.org', '@type': 'CreativeWork', 'name': p['title'],
-        'description': desc, 'url': f'{SITE}projects/{p["slug"]}.html',
+        'description': p['summary'], 'url': f'{SITE}projects/{p["slug"]}.html',
         'creator': {'@type': 'Person', '@id': f'{SITE}#mo', 'name': 'Mohammadhossein Mohammadi'},
         'keywords': ', '.join(p.get('tags', [])),
         'image': SITE + p['image']['src'], 'inLanguage': 'en',
@@ -174,7 +174,7 @@ def detail_page(p, i):
     <header class="d-head">
       <p class="d-meta"><span class="num">{i + 1:02d}</span>{(' · ' + meta) if meta else ''}</p>
       <h1>{E(p["title"])}</h1>
-      <p class="d-lede">{E(desc)}</p>
+      <p class="d-lede">{E(p["summary"])}</p>
       <dl class="d-facts"><div><dt>My role</dt><dd>{E(p["role"])}</dd></div>{f'<div><dt>Outcome</dt><dd>{E(p["outcome"])}</dd></div>' if p.get('outcome') else ''}</dl>
       <ul class="d-tags" aria-label="Topics">{tags}</ul>
     </header>{dlb}
