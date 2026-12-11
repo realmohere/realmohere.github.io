@@ -46,7 +46,8 @@ def fetch():
             'stars': r.get('stargazers_count', 0),
             'license': ((r.get('license') or {}).get('spdx_id') or '').replace('NOASSERTION', ''),
             'topics': r.get('topics') or [],
-            'pushed': (r.get('pushed_at') or '')[:10],
+            # Month only, so ordinary pushes don't create a new commit here every day.
+            'pushed': (r.get('pushed_at') or '')[:7],
         })
     json.dump({'user': USER, 'repos': keep}, open(DATA_PATH, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     open(DATA_PATH, 'a', encoding='utf-8').write('\n')
@@ -65,7 +66,7 @@ def chosen():
 
 def month(d):
     try:
-        y, m, _ = d.split('-')
+        y, m = d.split('-')[:2]
         return f'{MONTHS[int(m) - 1]} {y}'
     except ValueError:
         return ''
@@ -124,7 +125,7 @@ def build():
     else:
         block = '        <li class="oss oss-empty"><p>New public projects will show up here as soon as they are on GitHub.</p></li>'
     replace_between(os.path.join(ROOT, 'index.html'), block)
-    lines = [f'- {nice(r["name"])}: ' + (cfg.get('notes', {}).get(r['name']) or r['description'] or 'no description yet.') + ' Code: {r["url"]}' + (f' (updated {month(r["pushed"])})' if r['pushed'] else '')
+    lines = [f'- {nice(r["name"])}: ' + (cfg.get('notes', {}).get(r['name']) or r['description'] or 'no description yet.') + f' Code: {r["url"]}' + (f' (updated {month(r["pushed"])})' if r['pushed'] else '')
              for r in repos] or ['- New public projects will be listed here as soon as they are on GitHub.']
     replace_between(os.path.join(ROOT, 'llms.txt'), '\n'.join(lines))
 
