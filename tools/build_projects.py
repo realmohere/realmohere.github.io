@@ -406,8 +406,12 @@ write('apps/index.html', apps_page())
 nl_files = {}
 nl_cards = '\n'.join(card(p, i, lang='nl', img_prefix='../') for i, p in enumerate(projects))
 nl_story = '\n'.join(story_item(s, i, lang='nl', img_prefix='../') for i, s in enumerate(story))
-nl_files['nl/index.html'] = i18n.translate_home(open(index, encoding='utf-8').read(),
-                                                {'PROJECTS': nl_cards, 'STORY': nl_story})
+nl_blocks = {'PROJECTS': nl_cards, 'STORY': nl_story}
+en_home = open(index, encoding='utf-8').read()
+if '<!-- OPENSOURCE:START -->' in en_home:
+    import build_opensource  # the Open source list, with Dutch card words (tools/build_opensource.py)
+    nl_blocks['OPENSOURCE'] = build_opensource.nl_block(i18n.tr)
+nl_files['nl/index.html'] = i18n.translate_home(en_home, nl_blocks)
 for i, p in enumerate(projects):
     nl_files[f'nl/projects/{p["slug"]}.html'] = detail_page(p, i, 'nl')
 nl_files['nl/apps/index.html'] = apps_page('nl')

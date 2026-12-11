@@ -350,6 +350,22 @@
   "Copied": "Gekopieerd",
   "Press Ctrl/Cmd+C": "Druk op Ctrl/Cmd+C",
   "'s-Hertogenbosch area, NL": "Regio 's-Hertogenbosch, NL",
-  "Back to top": "Terug naar boven"
+  "Back to top": "Terug naar boven",
+  "· Open source": "· Open source",
+  "Open source projects": "Open-sourceprojecten",
+  "Code I share in the open on GitHub. This list updates itself every day from my GitHub account, so new projects and changes show up here on their own.": "Code die ik openbaar deel op GitHub. Deze lijst werkt zichzelf elke dag bij vanuit mijn GitHub-account, dus nieuwe projecten en wijzigingen verschijnen hier vanzelf.",
+  "All my code on GitHub": "Al mijn code op GitHub",
+  "The code behind this website: plain HTML, CSS and JavaScript on GitHub Pages, with a 3D tree drawn in Three.js, structured data for search engines and this section, which updates itself from GitHub every day.": "De code achter deze website: eenvoudige HTML, CSS en JavaScript op GitHub Pages, met een 3D-boom getekend in Three.js, gestructureerde gegevens voor zoekmachines en dit onderdeel, dat zichzelf elke dag bijwerkt vanuit GitHub.",
+  "New public projects will show up here as soon as they are on GitHub.": "Nieuwe openbare projecten verschijnen hier zodra ze op GitHub staan.",
+  "Download my CV (PDF, 2 pages)": "Download mijn cv (pdf, 2 pagina's, in het Engels)",
+  "Or send me a message here": "Of stuur me hier een bericht",
+  "It goes straight to my inbox. No email app needed.": "Het komt direct in mijn inbox. Je hebt geen e-mailprogramma nodig.",
+  "Your name": "Je naam",
+  "Your email": "Je e-mailadres",
+  "Message": "Bericht",
+  "Send message": "Verstuur bericht",
+  "Sending…": "Bezig met versturen…",
+  "Thank you, your message was sent. I will reply by email.": "Bedankt, je bericht is verstuurd. Ik antwoord per e-mail.",
+  "Sorry, the message could not be sent. Please email contact@momohammadi.nl instead.": "Sorry, het bericht kon niet worden verstuurd. Mail me in plaats daarvan op contact@momohammadi.nl."
  }
 }

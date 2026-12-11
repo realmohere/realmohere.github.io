@@ -8,6 +8,7 @@ It rewrites:
   - opensource/repos.json: the public repositories as GitHub reported them (only the fields we show)
   - the list in index.html, between <!-- OPENSOURCE:START --> and <!-- OPENSOURCE:END -->
   - the list in llms.txt, between the same markers
+The Dutch home page gets the same list from tools/build_projects.py (run it after this script).
 Settings (hide a repository, pin one first, write your own notes) live in opensource/opensource.json.
 The GitHub Action in .github/workflows/opensource.yml runs this every day, so the section stays current.
 """
@@ -65,14 +66,6 @@ def chosen():
     return repos[:cfg.get('max_items', 12)]
 
 
-def month(d):
-    try:
-        y, m = d.split('-')[:2]
-        return f'{MONTHS[int(m) - 1]} {y}'
-    except ValueError:
-        return ''
-
-
 def nice(name):
     """Repository names are shown as GitHub has them, so people can find them there."""
     return name
@@ -97,33 +90,83 @@ def picture(proj):
             f'loading="lazy" decoding="async"></div>\n            ')
 
 
-def card(r):
+# Words on the cards, per language. The Dutch home page (nl/index.html) gets its own copy of this
+# list from tools/build_projects.py, which calls nl_block().
+UI = {
+    'en': {'updated': 'Updated', 'licence': '{} licence', 'star': '{} star', 'stars': '{} stars', 'code': 'See the code',
+           'project': 'About the project', 'open': 'Open it', 'img': '', 'months': MONTHS, 'gc': ''},
+    'nl': {'updated': 'Bijgewerkt', 'licence': '{}-licentie', 'star': '{} ster', 'stars': '{} sterren', 'code': 'Bekijk de code',
+           'project': 'Over het project', 'open': 'Openen', 'img': '../',
+           'months': 'jan feb mrt apr mei jun jul aug sep okt nov dec'.split(), 'gc': '-nl'},
+}
+
+
+def month(d, lang='en'):
+    try:
+        y, m = d.split('-')[:2]
+        return f'{UI[lang]["months"][int(m) - 1]} {y}'
+    except ValueError:
+        return ''
+
+
+def card(r, lang='en', tr=None):
+    """One repository card. tr: English -> Dutch for texts that have a translation (tools/i18n.py)."""
+    u = UI[lang]
+    t = tr or (lambda x: x)
     slug = re.sub(r'[^a-z0-9]+', '-', r['name'].lower()).strip('-')
     proj = project_for(r)
     meta = []
     if r['language']:
         meta.append(f'<span>{E(r["language"])}</span>')
     if r['pushed']:
-        meta.append(f'<span>Updated <time datetime="{E(r["pushed"])}">{month(r["pushed"])}</time></span>')
+        meta.append(f'<span>{u["updated"]} <time datetime="{E(r["pushed"])}">{month(r["pushed"], lang)}</time></span>')
     if r['license']:
-        meta.append(f'<span>{E(r["license"])} licence</span>')
+        meta.append(f'<span>{u["licence"].format(E(r["license"]))}</span>')
     if r['stars']:
-        meta.append(f'<span>{r["stars"]} star{"s" if r["stars"] != 1 else ""}</span>')
-    links = [f'<a class="pcard-link" href="{E(r["url"])}" rel="noopener" data-goatcounter-click="oss-{slug}">See the code<span class="vh">: {E(r["name"])}</span> <span aria-hidden="true">→</span></a>']
+        meta.append(f'<span>{(u["star"] if r["stars"] == 1 else u["stars"]).format(r["stars"])}</span>')
+    gc = u['gc']
+    links = [f'<a class="pcard-link" href="{E(r["url"])}" rel="noopener" data-goatcounter-click="oss-{slug}{gc}">{u["code"]}<span class="vh">: {E(r["name"])}</span> <span aria-hidden="true">→</span></a>']
     if proj:
-        links.append(f'<a class="pcard-link" href="projects/{E(proj["slug"])}.html" data-goatcounter-click="oss-{slug}-project">About the project<span class="vh">: {E(proj["title"])}</span> <span aria-hidden="true">→</span></a>')
+        links.append(f'<a class="pcard-link" href="projects/{E(proj["slug"])}.html" data-goatcounter-click="oss-{slug}-project{gc}">{u["project"]}<span class="vh">: {E(t(proj["title"]))}</span> <span aria-hidden="true">→</span></a>')
     if r['homepage'] and r['homepage'].rstrip('/') != 'https://momohammadi.nl':
-        links.append(f'<a class="pcard-link" href="{E(r["homepage"])}" rel="noopener" data-goatcounter-click="oss-{slug}-live">Open it<span class="vh">: {E(r["name"])}</span> <span aria-hidden="true">→</span></a>')
+        links.append(f'<a class="pcard-link" href="{E(r["homepage"])}" rel="noopener" data-goatcounter-click="oss-{slug}-live{gc}">{u["open"]}<span class="vh">: {E(r["name"])}</span> <span aria-hidden="true">→</span></a>')
+    desc = about(r)
+    desc_attr = ''
+    if lang != 'en':
+        # A description written on GitHub may not have a Dutch version yet: then it is shown in English,
+        # marked as English, so the daily refresh never breaks the Dutch page.
+        nl = t(desc, strict=False)
+        desc_attr = '' if nl != desc else ' lang="en"'
+        desc = nl
+    pic = picture(proj)
+    if pic and lang != 'en':
+        pic = pic.replace('src="', 'src="' + u['img'], 1).replace(f'alt="{E(proj["image"]["alt"])}"', f'alt="{E(t(proj["image"]["alt"]))}"')
     return f'''        <li class="oss" id="oss-{slug}">
           <article class="pcard" aria-labelledby="oss-t-{slug}">
-            {picture(proj)}<div class="pcard-body">
+            {pic}<div class="pcard-body">
             <p class="pcard-meta">{''.join(meta)}</p>
             <h3 class="pcard-title" id="oss-t-{slug}">{E(nice(r["name"]))}</h3>
-            <p class="pcard-desc">{E(about(r))}</p>
+            <p class="pcard-desc"{desc_attr}>{E(desc)}</p>
             <p class="oss-links">{''.join(links)}</p>
             </div>
           </article>
         </li>'''
+
+
+EMPTY = {'en': 'New public projects will show up here as soon as they are on GitHub.',
+         'nl': 'Nieuwe openbare projecten verschijnen hier zodra ze op GitHub staan.'}
+
+
+def block(lang='en', tr=None):
+    repos = chosen()
+    if repos:
+        return '\n'.join(card(r, lang, tr) for r in repos)
+    return f'        <li class="oss oss-empty"><p>{EMPTY[lang]}</p></li>'
+
+
+def nl_block(tr):
+    """The list for the Dutch home page (called by tools/build_projects.py)."""
+    return block('nl', tr)
 
 
 def replace_between(path, block):
@@ -139,11 +182,7 @@ def replace_between(path, block):
 
 def build():
     repos = chosen()
-    if repos:
-        block = '\n'.join(card(r) for r in repos)
-    else:
-        block = '        <li class="oss oss-empty"><p>New public projects will show up here as soon as they are on GitHub.</p></li>'
-    replace_between(os.path.join(ROOT, 'index.html'), block)
+    replace_between(os.path.join(ROOT, 'index.html'), block('en'))
     lines = [f'- {nice(r["name"])}: ' + (cfg.get('notes', {}).get(r['name']) or r['description'] or 'no description yet.') + f' Code: {r["url"]}' + (f' (updated {month(r["pushed"])})' if r['pushed'] else '')
              for r in repos] or ['- New public projects will be listed here as soon as they are on GitHub.']
     replace_between(os.path.join(ROOT, 'llms.txt'), '\n'.join(lines))

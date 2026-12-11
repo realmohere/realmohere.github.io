@@ -31,8 +31,9 @@ def norm(s):
     return ' '.join(s.split())
 
 
-def tr(s):
-    """Dutch for one English string (plain text, not HTML). Records it when missing."""
+def tr(s, strict=True):
+    """Dutch for one English string (plain text, not HTML). Records it when missing (unless strict=False,
+    used for text that comes from outside, such as GitHub descriptions: those stay English until translated)."""
     if s is None:
         return None
     k = norm(s)
@@ -40,7 +41,7 @@ def tr(s):
         return s
     if k in STRINGS:
         return STRINGS[k]
-    if k not in MISSING:
+    if strict and k not in MISSING:
         MISSING.append(k)
     return s
 
