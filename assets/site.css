@@ -71,6 +71,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 560; letter-spacing: -0.015
 .nav a.active { box-shadow: inset 0 -2px 0 var(--terra); border-radius: 0; }
 .icon-btn { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
 .icon-btn svg { width: 18px; height: 18px; }
+.icon-btn.lang { font: 600 .9375rem/1 var(--sans); text-decoration: none; letter-spacing: .02em; }
+.icon-btn.lang:hover { border-color: var(--fg); }
 .icon-sun { display: none; }
 :root[data-theme="dark"] .icon-sun { display: block; } :root[data-theme="dark"] .icon-moon { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .icon-sun { display: block; } :root:not([data-theme="light"]) .icon-moon { display: none; } }
@@ -266,7 +268,7 @@ ul.what { padding-left: 1.1em; display: grid; gap: 6px; }
 .todo { color: var(--muted); border: 1px dashed var(--terra); border-radius: 10px; padding: 12px 14px; font-size: .9375rem; }
 .todo strong { color: var(--terra-ink); }
 .d-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 40px 0; border-top: 1px solid var(--line); padding-top: 22px; }
-.d-pn a { display: grid; gap: 4px; align-content: center; min-height: 48px; text-decoration: none; font: 560 1.125rem/1.25 var(--serif); padding: 6px 0; }
+.d-pn a { min-width: 0; overflow-wrap: break-word; display: grid; gap: 4px; align-content: center; min-height: 48px; text-decoration: none; font: 560 1.125rem/1.25 var(--serif); padding: 6px 0; }
 .d-pn a span { font: 600 .875rem/1.2 var(--sans); letter-spacing: .01em; color: var(--muted); }
 .d-pn .next { text-align: right; }
 .d-cta { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px; text-align: center; }
@@ -360,3 +362,10 @@ ul.what { padding-left: 1.1em; display: grid; gap: 6px; }
 @media (max-width: 480px) { .nav a { padding: 0 4px; font-size: .875rem; min-width: 48px; justify-content: center; } }
 /* Home on the narrowest phones: Projects is the next section anyway, so it gives way to Apps and Contact */
 @media (max-width: 400px) { .nav .opt-xs { display: none; } }
+/* The NL/EN switch needs room in the header. Where the menu would otherwise be squeezed, the name in the header
+   shortens to "Mo"; the rest stays readable for screen readers. The full name is the first heading on every page. */
+.mark-rest { white-space: pre; }
+@media (max-width: 830px) { body:not(.detail) .mark-rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (max-width: 500px) { .detail .mark-rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+/* Dutch has long compound words (werktuigbouwkunde): let a heading break inside a word only when it would not fit the phone (the long words also carry soft hyphens in tools/i18n/nl.json). */
+:lang(nl) h1, :lang(nl) h2, :lang(nl) h3, :lang(nl) .d-pn a { overflow-wrap: anywhere; }

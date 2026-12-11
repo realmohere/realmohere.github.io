@@ -21,8 +21,9 @@
 <body class="detail">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
-  <a class="mark" href="/">Mo Mohammadi</a>
+  <a class="mark" href="/">Mo<span class="mark-rest"> Mohammadi</span></a>
   <nav class="nav" aria-label="Site"><a href="/#projects">All projects</a><a href="/apps/">Apps</a><a href="/#contact">Contact</a></nav>
+  <a class="icon-btn lang" href="/nl/" hreflang="nl" lang="nl" title="Nederlandse versie" aria-label="Nederlandse versie">NL</a>
 </div></header>
 <main id="main" class="d-wrap">
   <article>
@@ -34,6 +35,22 @@
   </article>
 </main>
 <footer class="foot"><span>© Mohammadhossein Mohammadi</span><a href="/">momohammadi.nl</a></footer>
+<script>
+// GitHub Pages shows this one page for every missing address. Under /nl/ it switches to Dutch.
+(function () {
+  if (!/^\/nl(\/|$)/.test(location.pathname)) return;
+  document.documentElement.lang = 'nl';
+  document.title = 'Pagina niet gevonden | Mohammadhossein Mohammadi';
+  var q = function (sel) { return document.querySelector(sel); };
+  q('.skip').textContent = 'Naar de inhoud';
+  q('.mark').setAttribute('href', '/nl/');
+  q('.nav').innerHTML = '<a href="/nl/#projects">Alle projecten</a><a href="/nl/apps/">Apps</a><a href="/nl/#contact">Contact</a>';
+  var l = q('.lang'); l.href = '/'; l.hreflang = 'en'; l.lang = 'en'; l.title = 'English version'; l.setAttribute('aria-label', 'English version'); l.textContent = 'EN';
+  q('h1').textContent = 'Deze pagina bestaat niet';
+  q('.d-lede').innerHTML = 'De link is misschien oud of bevat een typfout. Alles over Mohammadhossein Mohammadi vind je op de <a href="/nl/">homepage</a>, met <a href="/nl/#projects">alle projecten</a> en hoe je <a href="/nl/#contact">contact opneemt</a>.';
+  q('.foot a').href = '/nl/';
+})();
+</script>
 <script src="/assets/keep-place.js" defer></script>
 <script data-goatcounter="https://realmohere.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

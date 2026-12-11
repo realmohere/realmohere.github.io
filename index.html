@@ -10,9 +10,13 @@
 <meta name="author" content="Mohammadhossein Mohammadi">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://momohammadi.nl/">
+<link rel="alternate" hreflang="en" href="https://momohammadi.nl/">
+<link rel="alternate" hreflang="nl" href="https://momohammadi.nl/nl/">
+<link rel="alternate" hreflang="x-default" href="https://momohammadi.nl/">
 <link rel="alternate" type="text/plain" href="https://momohammadi.nl/llms.txt" title="LLM summary">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_NL">
 <meta property="og:url" content="https://momohammadi.nl/">
 <meta property="og:site_name" content="Mohammadhossein Mohammadi">
 <meta property="og:title" content="Mohammadhossein Mohammadi | Economics Graduate (M.A. PPE) &amp; Mechanical Engineer">
@@ -88,7 +92,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
-  <a class="mark" href="#top">Mo Mohammadi</a>
+  <a class="mark" href="#top">Mo<span class="mark-rest"> Mohammadi</span></a>
   <nav class="nav" aria-label="Sections">
     <a class="opt-s" href="#about">About</a>
     <a href="#download" data-goatcounter-click="nav-download">Download</a>
@@ -97,6 +101,7 @@
     <a class="opt" href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
+  <a class="icon-btn lang" id="lang" href="nl/" hreflang="nl" lang="nl" title="Nederlandse versie" aria-label="Nederlandse versie" data-goatcounter-click="lang-switch">NL</a>
   <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark mode" title="Switch light or dark mode">
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -162,7 +167,7 @@
     </ul>
     <p class="get-app-small">18+ · Netherlands only for now</p>
     <p class="get-app-lang"><a href="apps/">Mac, install help and more <span aria-hidden="true">→</span></a></p>
-    <p class="get-app-lang"><a href="nl/download/" hreflang="nl" lang="nl">Deze pagina in het Nederlands</a></p>
+    <p class="get-app-lang"><a href="nl/#download" hreflang="nl" lang="nl" data-goatcounter-click="lang-switch-download">Dit onderdeel in het Nederlands</a></p>
   </section>
 </div>
 
@@ -750,6 +755,14 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+
+  // Language switch: open the other language at the same section
+  var lang = document.getElementById('lang');
+  lang.addEventListener('click', function () {
+    var a = document.querySelector('.nav a.active');
+    var h = a ? a.getAttribute('href') : (window.scrollY > 200 ? location.hash : '');
+    lang.href = lang.getAttribute('href').split('#')[0] + (h || '');
+  });
 
   // Experience filter
   var chips = document.querySelectorAll('.chip'), jobs = document.querySelectorAll('#jobs > li');
