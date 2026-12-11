@@ -11,6 +11,7 @@ on:
   push:
     paths:
       - 'opensource/opensource.json'
+      - 'projects/projects.json'
       - 'tools/build_opensource.py'
       - '.github/workflows/opensource.yml'
 

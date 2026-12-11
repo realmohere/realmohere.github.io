@@ -20,6 +20,7 @@ E = lambda s: html.escape(s or '', quote=True)
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 cfg = json.load(open(CFG_PATH, encoding='utf-8'))
+PROJECTS = {p['slug']: p for p in json.load(open(os.path.join(ROOT, 'projects', 'projects.json'), encoding='utf-8'))['projects']}
 USER = cfg['github_user']
 
 
@@ -81,8 +82,24 @@ def about(r):
     return cfg.get('notes', {}).get(r['name']) or r['description'] or 'No description yet. Open the code to see what it does.'
 
 
+def project_for(r):
+    """The site project this repository belongs to, if any (set in 'projects', or same name as a project slug)."""
+    return PROJECTS.get(cfg.get('projects', {}).get(r['name']) or r['name'])
+
+
+def picture(proj):
+    """A real picture of the finished product from the project, never a drawn illustration."""
+    im = (proj or {}).get('image') or {}
+    if not im.get('src') or im.get('kind') == 'illustration':
+        return ''
+    w, h = im.get('width', 800), im.get('height', 450)
+    return (f'<div class="pcard-media"><img src="{E(im["src"])}" width="{w}" height="{h}" alt="{E(im["alt"])}" '
+            f'loading="lazy" decoding="async"></div>\n            ')
+
+
 def card(r):
     slug = re.sub(r'[^a-z0-9]+', '-', r['name'].lower()).strip('-')
+    proj = project_for(r)
     meta = []
     if r['language']:
         meta.append(f'<span>{E(r["language"])}</span>')
@@ -93,11 +110,13 @@ def card(r):
     if r['stars']:
         meta.append(f'<span>{r["stars"]} star{"s" if r["stars"] != 1 else ""}</span>')
     links = [f'<a class="pcard-link" href="{E(r["url"])}" rel="noopener" data-goatcounter-click="oss-{slug}">See the code<span class="vh">: {E(r["name"])}</span> <span aria-hidden="true">→</span></a>']
+    if proj:
+        links.append(f'<a class="pcard-link" href="projects/{E(proj["slug"])}.html" data-goatcounter-click="oss-{slug}-project">About the project<span class="vh">: {E(proj["title"])}</span> <span aria-hidden="true">→</span></a>')
     if r['homepage'] and r['homepage'].rstrip('/') != 'https://momohammadi.nl':
         links.append(f'<a class="pcard-link" href="{E(r["homepage"])}" rel="noopener" data-goatcounter-click="oss-{slug}-live">Open it<span class="vh">: {E(r["name"])}</span> <span aria-hidden="true">→</span></a>')
     return f'''        <li class="oss" id="oss-{slug}">
           <article class="pcard" aria-labelledby="oss-t-{slug}">
-            <div class="pcard-body">
+            {picture(proj)}<div class="pcard-body">
             <p class="pcard-meta">{''.join(meta)}</p>
             <h3 class="pcard-title" id="oss-t-{slug}">{E(nice(r["name"]))}</h3>
             <p class="pcard-desc">{E(about(r))}</p>
