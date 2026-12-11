@@ -39,6 +39,14 @@ Building now:
 - Tend (2026, prototype): a no-shame, CBT-informed life game for adults with ADHD, run with a team of AI role agents. Status: a playable prototype for playtesting.
 - This website (2026, live): plain HTML on GitHub Pages with structured data, sitemap, Search Console/Bing, cookieless analytics. Status: live at momohammadi.nl.
 
+## Open source
+
+Public code on GitHub (https://github.com/realmohere), refreshed daily from GitHub; shown in the Open source section of https://momohammadi.nl/#open-source.
+
+<!-- OPENSOURCE:START -->
+- New public projects will be listed here as soon as they are on GitHub.
+<!-- OPENSOURCE:END -->
+
 ## Volunteering
 
 - Conference Organizer (marketing team), 8th International Philosophy, Politics & Economics Conference, Universität Witten/Herdecke (Mar 2023 – Apr 2024). Theme: "Generation on the EDGE: Environment, Democracy, Globalization and Economics". Shaped how the event was presented and communicated: designed banners and logos, created social media content, promoted the conference across campus, developed posts on speakers, sessions and key dates, and planned the outreach strategy with the team.

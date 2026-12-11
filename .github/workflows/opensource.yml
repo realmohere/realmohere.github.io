@@ -1,0 +1,43 @@
+# Keeps the Open source section on the home page current.
+# Every day (and whenever its settings or builder change) it asks GitHub for Mo's public
+# repositories, rebuilds the section with tools/build_opensource.py, and commits only if
+# something changed. GitHub Pages then publishes the update.
+name: Refresh open source section
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # daily, 06:17 Amsterdam winter time
+  workflow_dispatch:
+  push:
+    paths:
+      - 'opensource/opensource.json'
+      - 'tools/build_opensource.py'
+      - '.github/workflows/opensource.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opensource-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild from GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/build_opensource.py --fetch
+      - name: Commit if anything changed
+        run: |
+          git add opensource/repos.json index.html llms.txt
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Open source section: refresh from GitHub"
+          git push
