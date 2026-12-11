@@ -44,7 +44,7 @@ Building now:
 Public code on GitHub (https://github.com/realmohere), refreshed daily from GitHub; shown in the Open source section of https://momohammadi.nl/#open-source.
 
 <!-- OPENSOURCE:START -->
-- New public projects will be listed here as soon as they are on GitHub.
+- realmohere.github.io: The code behind this website: plain HTML, CSS and JavaScript on GitHub Pages, with a 3D tree drawn in Three.js, structured data for search engines and this section, which updates itself from GitHub every day. Code: {r["url"]} (updated Dec 2026)
 <!-- OPENSOURCE:END -->
 
 ## Volunteering
