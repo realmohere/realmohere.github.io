@@ -701,6 +701,29 @@
         <p class="contact-big"><a href="mailto:contact@momohammadi.nl" id="email" data-goatcounter-click="contact-email-link" data-goatcounter-title="Clicked email address">contact@momohammadi.nl</a></p>
         <button class="copy" id="copy" type="button" data-goatcounter-click="contact-copy-email" data-goatcounter-title="Copied email address">Copy email</button>
       </div>
+      <p class="cv-row"><a class="btn" href="/Mohammadhossein_Mohammadi_CV.pdf" download data-goatcounter-click="contact-cv-download" data-goatcounter-title="Downloaded CV">Download my CV (PDF, 2 pages)</a></p>
+      <form class="msg-form" id="msgForm" action="https://api.web3forms.com/submit" method="POST" data-key="WEB3FORMS_ACCESS_KEY">
+        <h3>Or send me a message here</h3>
+        <p class="msg-hint">It goes straight to my inbox. No email app needed.</p>
+        <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New message from momohammadi.nl">
+        <input type="hidden" name="from_name" value="momohammadi.nl contact form">
+        <input type="checkbox" name="botcheck" class="msg-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="msg-field">
+          <label for="msgName">Your name</label>
+          <input id="msgName" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="msg-field">
+          <label for="msgEmail">Your email</label>
+          <input id="msgEmail" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="msg-field">
+          <label for="msgText">Message</label>
+          <textarea id="msgText" name="message" rows="6" required maxlength="5000"></textarea>
+        </div>
+        <button class="btn primary" type="submit" id="msgSend">Send message</button>
+        <p class="msg-status" id="msgStatus" role="status" aria-live="polite"></p>
+      </form>
       <ul class="links">
         <li><a rel="me" href="https://www.linkedin.com/in/mohammadhossein-m-55290210a" data-goatcounter-click="outbound-linkedin" data-goatcounter-title="Opened LinkedIn">LinkedIn</a></li>
         <li><a rel="me" href="https://github.com/realmohere" data-goatcounter-click="outbound-github" data-goatcounter-title="Opened GitHub">GitHub</a></li>
@@ -762,6 +785,28 @@
   });
 
   // Copy email
+  // Contact form: sends through Web3Forms to contact@momohammadi.nl without leaving the page
+  var form = document.getElementById('msgForm');
+  if (form && form.getAttribute('data-key') === 'WEB3FORMS_ACCESS_KEY') form.hidden = true;
+  if (form && window.fetch && window.FormData) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('msgStatus'), send = document.getElementById('msgSend');
+    send.disabled = true; send.textContent = 'Sending…'; status.className = 'msg-status'; status.textContent = '';
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw new Error(d.message || 'failed');
+        form.reset(); status.classList.add('ok');
+        status.textContent = 'Thank you, your message was sent. I will reply by email.';
+        if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'contact-form-sent', title: 'Sent contact form', event: true });
+      })
+      .catch(function () {
+        status.classList.add('err');
+        status.textContent = 'Sorry, the message could not be sent. Please email contact@momohammadi.nl instead.';
+      })
+      .then(function () { send.disabled = false; send.textContent = 'Send message'; });
+  });
+
   var copy = document.getElementById('copy'), email = document.getElementById('email');
   copy.addEventListener('click', function () {
     var text = email.textContent;
