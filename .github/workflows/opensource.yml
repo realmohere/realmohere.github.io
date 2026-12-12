@@ -1,7 +1,8 @@
 # Keeps the Open source section on the home page current.
 # Every day (and whenever its settings or builder change) it asks GitHub for Mo's public
 # repositories, rebuilds the section with tools/build_opensource.py, and commits only if
-# something changed. GitHub Pages then publishes the update.
+# something changed. It also rebuilds the Dutch site (nl/) with tools/build_projects.py.
+# GitHub Pages then publishes the update.
 name: Refresh open source section
 
 on:
@@ -30,10 +31,12 @@ jobs:
       - name: Rebuild from GitHub
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 tools/build_opensource.py --fetch
+        run: |
+          python3 tools/build_opensource.py --fetch
+          python3 tools/build_projects.py   # rebuilds the Dutch site (nl/) so it gets the same list
       - name: Commit if anything changed
         run: |
-          git add opensource/repos.json index.html llms.txt
+          git add opensource/repos.json index.html llms.txt nl sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
