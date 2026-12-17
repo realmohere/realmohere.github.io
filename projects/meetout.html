@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6840087845">
 <title>Meetout | Mohammadhossein Mohammadi</title>
-<meta name="description" content="An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets. References after each meetup build trust.">
+<meta name="description" content="An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets.">
 <meta name="author" content="Mohammadhossein Mohammadi">
 <link rel="canonical" href="https://momohammadi.nl/projects/meetout.html">
+<link rel="alternate" hreflang="en" href="https://momohammadi.nl/projects/meetout.html">
+<link rel="alternate" hreflang="nl" href="https://momohammadi.nl/nl/projects/meetout.html">
+<link rel="alternate" hreflang="x-default" href="https://momohammadi.nl/projects/meetout.html">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="nl_NL">
 <meta property="og:title" content="Meetout | Mohammadhossein Mohammadi">
-<meta property="og:description" content="An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets. References after each meetup build trust.">
+<meta property="og:description" content="An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets.">
 <meta property="og:url" content="https://momohammadi.nl/projects/meetout.html">
 <meta property="og:site_name" content="Mohammadhossein Mohammadi">
 <meta property="og:image" content="https://momohammadi.nl/og-card.jpg">
@@ -29,34 +35,56 @@
 <link rel="preload" href="../assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/download.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body class="detail">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
-  <a class="mark" href="../">Mo Mohammadi</a>
-  <nav class="nav" aria-label="Site"><a href="../#projects">All projects</a><a href="../#contact">Contact</a></nav>
+  <a class="mark" href="../">Mo<span class="mark-rest"> Mohammadi</span></a>
+  <nav class="nav" aria-label="Site"><a href="../#projects">All projects</a><a href="../apps/">Apps</a><a href="../#contact">Contact</a></nav>
+  <a class="icon-btn lang" href="../nl/projects/meetout.html" hreflang="nl" lang="nl" title="Nederlandse versie" aria-label="Nederlandse versie" data-goatcounter-click="lang-switch">NL</a>
 </div></header>
 <main id="main" class="d-wrap">
   <p class="d-back"><a href="../#projects"><span aria-hidden="true">←</span> All projects</a></p>
   <article>
     <header class="d-head">
-      <p class="d-meta"><span class="num">06</span> · 2026 · In development</p>
+      <p class="d-meta"><span class="num">06</span> · 2026 · Early release</p>
       <h1>Meetout</h1>
       <p class="d-lede">An app for meeting new people around Oss through small public hangouts: post a plan, others ask to join, the group chats and meets. References after each meetup build trust.</p>
-      <dl class="d-facts"><div><dt>My role</dt><dd>Product owner: defined the product, its rules and safety features, and built it with AI coding tools</dd></div><div><dt>Outcome</dt><dd>In development, not public yet.</dd></div></dl>
+      <dl class="d-facts"><div><dt>My role</dt><dd>Product owner: defined the product, its rules and safety features, and built it with AI coding tools</dd></div><div><dt>Outcome</dt><dd>Live on the App Store, as an Android app and as a web app.</dd></div></dl>
       <ul class="d-tags" aria-label="Topics"><li>Product design</li><li>React</li><li>TypeScript</li><li>Firebase</li></ul>
     </header>
+    <section class="dl" aria-labelledby="get-meetout">
+      <h2 id="get-meetout">Get Meetout</h2>
+      <p class="dl-intro">Free. Pick your device.</p>
+      <ul class="dl-list">
+        <li class="dl-row">
+          <h3>Android</h3>
+          <p><a class="btn primary dl-btn" href="https://meetout-db3f1.web.app/download/meetout.apk" download data-goatcounter-click="download-meetout-android">Download for Android</a></p>
+          <p class="dl-note">This downloads the app file (.apk). Meetout is not on Google Play yet, so your phone asks you to allow the install once.</p><p><a class="dl-help" href="https://meetout-db3f1.web.app/download/">Install help, step by step <span aria-hidden="true">→</span></a></p>
+        </li><li class="dl-row">
+          <h3>iPhone and iPad</h3>
+          <p><a class="get-app-store" href="https://apps.apple.com/nl/app/id6840087845" target="_blank" rel="noopener" data-goatcounter-click="download-meetout-ios"><img src="../assets/badges/app-store-en.svg" width="162" height="54" alt="Download on the App Store"></a></p>
+          <p class="dl-note">Free on the App Store, for iPhone and iPad.</p>
+        </li><li class="dl-row">
+          <h3>Mac</h3>
+          <p><a class="btn primary dl-btn" href="https://meetout-db3f1.web.app/" data-goatcounter-click="download-meetout-mac">Open Meetout on your Mac</a></p>
+          <p class="dl-note">Open it in Safari. Choose File, then Add to Dock. It opens in its own window, like an app.</p>
+        </li>
+      </ul>
+    </section>
     <figure class="d-fig"><img src="../projects/img/meetout.svg" width="800" height="450" alt="Line illustration of map pins connected by a dotted path with chat bubbles"></figure>
     <section class="d-sec"><h2>The problem</h2><p>Meeting new people in a smaller town like Oss is hard once you are past school or university. There are few easy, low-pressure ways to join a few others for something small nearby.</p></section>
     <section class="d-sec"><h2>Approach</h2><p>A mobile-first web app with an Android version. Someone posts a hangout at a public spot, others ask to join, and the host accepts or declines. The group chats live, and after meeting up people leave references with descriptive tags. Safety is built in: an 18+ check, public meeting spots, and negative tags that only the person concerned can see. The launch version runs on Firebase with phone sign-in and data stored in the Netherlands.</p></section>
     <section class="d-sec"><h2>My contribution</h2><p>I defined the product, its rules and safety features, and built it with AI coding tools.</p></section>
-    <section class="d-sec"><h2>Outcome</h2><p>In development. The launch version runs on Firebase and is not public yet.</p></section>
+    <section class="d-sec"><h2>Outcome</h2><p>The launch version runs on Firebase, with data stored in the Netherlands. You can get it from the App Store, install the Android app, or use it as a web app.</p></section>
   </article>
   <nav class="d-pn" aria-label="More projects"><a class="prev" href="research-assistant.html"><span>Previous</span>GPT-based research assistant</a><a class="next" href="dogout.html"><span>Next</span>Dogout</a></nav>
   <aside class="d-cta"><h2>Want to talk about this?</h2><p><a class="btn primary" href="mailto:contact@momohammadi.nl" data-goatcounter-click="detail-email-meetout">contact@momohammadi.nl</a></p></aside>
 </main>
 <footer class="foot"><span>© Mohammadhossein Mohammadi</span><a href="../">momohammadi.nl</a></footer>
+<script src="../assets/keep-place.js" defer></script>
 <script data-goatcounter="https://realmohere.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

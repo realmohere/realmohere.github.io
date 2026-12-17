@@ -1,0 +1,17 @@
+{
+  "_how_to_edit": "Settings for the Open source section on the home page. The list itself comes from GitHub: every public repository you own that isn't a fork or archived. A GitHub Action (.github/workflows/opensource.yml) refreshes it every day and when this file changes. Use 'exclude' to hide a repository, 'notes' to write a few sentences about one (shown instead of the GitHub description), and 'pin' to put repositories first in that order. Run locally: python3 tools/build_opensource.py --fetch Use 'projects' to link a repository to a project on the site (projects/projects.json slug); a repository whose name equals a project slug is linked automatically. When that project has a real picture of the finished product (not an illustration), the card shows it.",
+  "github_user": "realmohere",
+  "max_items": 12,
+  "exclude": [
+    "realmohere"
+  ],
+  "pin": [
+    "realmohere.github.io"
+  ],
+  "notes": {
+    "realmohere.github.io": "The code behind this website: plain HTML, CSS and JavaScript on GitHub Pages, with a 3D tree drawn in Three.js, structured data for search engines and this section, which updates itself from GitHub every day."
+  },
+  "projects": {
+    "realmohere.github.io": "personal-website"
+  }
+}
