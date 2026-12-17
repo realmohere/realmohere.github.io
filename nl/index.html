@@ -195,7 +195,7 @@
       <div class="prose">
         <p class="eyebrow">Techniek · Economie · Energie</p>
         <h1 id="name">Mohammadhossein Mohammadi <span class="aka">kortweg Mo</span></h1>
-        <p class="intro">Werktuigbouwkundig ingenieur met een M.A. in Philosophy, Politics &amp; Economics. Ik werk waar technologie, beleid en markten samenkomen: duurzaamheid, de energietransitie en internationale business development. Ik woon in de regio 's-Hertogenbosch en mag in Nederland werken zonder visumsponsoring.</p>
+        <p class="intro">Werktuigbouwkundig ingenieur met een M.A. in Philosophy, Politics &amp; Economics. Ik werk waar technologie, beleid en markten samenkomen: duurzaamheid, de energietransitie en internationale business development. Ik woon in de regio 's-Hertogenbosch en mag hier werken, zonder visum of sponsoring.</p>
         <div class="actions">
           <a class="btn primary" id="explore" href="#grow" data-goatcounter-click="hero-explore-nl">Bekijk hoe mijn verhaal groeit</a>
           <a class="btn" href="#contact" data-goatcounter-click="hero-contact-nl">Contact</a>
@@ -805,11 +805,34 @@
     <div class="label"><b>08</b> · Contact</div>
     <div>
       <h2>Neem contact op met Mohammadhossein Mohammadi</h2>
-      <p class="lead">Ik sta open voor functies in internationale business development, technologie- en energiebeleid, techniek en de energietransitie. Ik woon in de regio 's‑Hertogenbosch en mag in Nederland werken; visumsponsoring is niet nodig. Je bereikt me het snelst per e-mail.</p>
+      <p class="lead">Ik sta open voor functies in internationale business development, technologie- en energiebeleid, techniek en de energietransitie. Ik woon in de regio 's‑Hertogenbosch en mag in Nederland werken, zonder visum of sponsoring. Je bereikt me het snelst per e-mail.</p>
       <div class="contact-row">
         <p class="contact-big"><a href="mailto:contact@momohammadi.nl" id="email" data-goatcounter-click="contact-email-link-nl" data-goatcounter-title="Clicked email address (NL)">contact@momohammadi.nl</a></p>
         <button class="copy" id="copy" type="button" data-goatcounter-click="contact-copy-email-nl" data-goatcounter-title="Copied email address (NL)">Kopieer e-mailadres</button>
       </div>
+      <p class="cv-row"><a class="btn" href="/Mohammadhossein_Mohammadi_CV.pdf" download data-goatcounter-click="contact-cv-download-nl" data-goatcounter-title="Downloaded CV (NL)">Download mijn cv (pdf, 2 pagina's, in het Engels)</a></p>
+      <form class="msg-form" id="msgForm" action="https://api.web3forms.com/submit" method="POST" data-key="WEB3FORMS_ACCESS_KEY">
+        <h3>Of stuur me hier een bericht</h3>
+        <p class="msg-hint">Het komt direct in mijn inbox. Je hebt geen e-mailprogramma nodig.</p>
+        <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New message from momohammadi.nl">
+        <input type="hidden" name="from_name" value="momohammadi.nl contact form">
+        <input type="checkbox" name="botcheck" class="msg-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="msg-field">
+          <label for="msgName">Je naam</label>
+          <input id="msgName" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="msg-field">
+          <label for="msgEmail">Je e-mailadres</label>
+          <input id="msgEmail" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="msg-field">
+          <label for="msgText">Bericht</label>
+          <textarea id="msgText" name="message" rows="6" required maxlength="5000"></textarea>
+        </div>
+        <button class="btn primary" type="submit" id="msgSend">Verstuur bericht</button>
+        <p class="msg-status" id="msgStatus" role="status" aria-live="polite"></p>
+      </form>
       <ul class="links">
         <li><a rel="me" href="https://www.linkedin.com/in/mohammadhossein-m-55290210a" data-goatcounter-click="outbound-linkedin-nl" data-goatcounter-title="Opened LinkedIn (NL)">LinkedIn</a></li>
         <li><a rel="me" href="https://github.com/realmohere" data-goatcounter-click="outbound-github-nl" data-goatcounter-title="Opened GitHub (NL)">GitHub</a></li>
@@ -879,6 +902,28 @@
   });
 
   // Copy email
+  // Contact form: sends through Web3Forms to contact@momohammadi.nl without leaving the page
+  var form = document.getElementById('msgForm');
+  if (form && form.getAttribute('data-key') === 'WEB3FORMS_ACCESS_KEY') form.hidden = true;
+  if (form && window.fetch && window.FormData) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('msgStatus'), send = document.getElementById('msgSend');
+    send.disabled = true; send.textContent = 'Bezig met versturen…'; status.className = 'msg-status'; status.textContent = '';
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw new Error(d.message || 'failed');
+        form.reset(); status.classList.add('ok');
+        status.textContent = 'Bedankt, je bericht is verstuurd. Ik antwoord per e-mail.';
+        if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'contact-form-sent', title: 'Sent contact form', event: true });
+      })
+      .catch(function () {
+        status.classList.add('err');
+        status.textContent = 'Sorry, het bericht kon niet worden verstuurd. Mail me in plaats daarvan op contact@momohammadi.nl.';
+      })
+      .then(function () { send.disabled = false; send.textContent = 'Verstuur bericht'; });
+  });
+
   var copy = document.getElementById('copy'), email = document.getElementById('email');
   copy.addEventListener('click', function () {
     var text = email.textContent;
