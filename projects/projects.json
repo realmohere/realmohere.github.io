@@ -222,6 +222,7 @@
       "status": "Prototype",
       "role": "Product owner, working with a team of AI role agents",
       "summary": "A no-shame life game for adults with ADHD, informed by CBT techniques: small real-life steps help your avatar grow, and missing a day never costs you anything.",
+      "meta": "A no-shame life game for adults with ADHD, informed by CBT: small real-life steps help your avatar grow, and missing a day never costs you anything.",
       "outcome": "A playable prototype for playtesting.",
       "tags": [
         "Game design",
