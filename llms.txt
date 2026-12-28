@@ -3,7 +3,7 @@
 > Mohammadhossein Mohammadi, who goes by Mo Mohammadi, holds an M.A. in Philosophy, Politics & Economics (Witten/Herdecke University, 2026) and a B.Sc. in Mechanical Engineering, and has hands-on GMP cleanroom manufacturing experience. Mo is based in the 's-Hertogenbosch area, North Brabant, the Netherlands, and is open to roles in international business development, technology and energy policy, engineering and the energy transition. Mo is free to work in the Netherlands and needs no visa or work sponsorship.
 
 - Website: https://momohammadi.nl/ (Dutch version: https://momohammadi.nl/nl/)
-- LinkedIn: https://www.linkedin.com/in/mohammadhossein-m-55290210a
+- LinkedIn: https://www.linkedin.com/in/mo-m-55290210a
 - GitHub: https://github.com/realmohere
 - Email: contact@momohammadi.nl
 - CV (PDF, English): https://momohammadi.nl/Mohammadhossein_Mohammadi_CV.pdf
@@ -14,6 +14,7 @@
 
 ## Experience
 
+- Founder, Meetout, self-employed, NL (Sep 2026 – Present): defined the product, its rules and its safety features; built it with AI coding tools (React, TypeScript, Firebase); launched it in English and Dutch on the App Store, with web and Android versions.
 - Production Operator, ViCentra (Kaleido), Utrecht, NL (Jun 2025 – Sep 2026): GMP cleanroom line for insulin pumps. Introduced pre-staging of critical components before Base Assembly, cutting waiting time. Found a recurring cable-interference risk in a production machine, which led to a permanent engineering fix.
 - Project Assistant, Duisburg Business & Innovation GmbH, DE (Mar 2024 – Sep 2024): green-energy and regional innovation projects: milestone and risk tracking, technical, market and funding research; master's thesis on circular-economy transitions.
 - Business Development Consultant, 1&1 AG, Düsseldorf, DE (Mar 2023 – Feb 2024): Python automation for network monitoring and quality reporting.
