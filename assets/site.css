@@ -393,7 +393,7 @@ ul.what { padding-left: 1.1em; display: grid; gap: 6px; }
 :lang(nl) h1, :lang(nl) h2, :lang(nl) h3, :lang(nl) .d-pn a { overflow-wrap: anywhere; }
 
 /* Long words wrap instead of pushing the page sideways when a reader enlarges the text or its spacing */
-h1, h2, h3, h4, .role, .org, .btn { overflow-wrap: anywhere; }
+h1, h2, h3, h4, .role, .org, .btn, .get-app-progress li, .hero .intro { overflow-wrap: anywhere; }
 /* Windows high-contrast mode drops backgrounds and shadows: keep the chosen filter and menu item visible */
 @media (forced-colors: active) {
   .chip[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
