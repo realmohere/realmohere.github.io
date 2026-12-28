@@ -228,7 +228,7 @@ def head_common(lang, up, title, desc, url_path, og_type, ld):
 <link rel="stylesheet" href="{up}assets/fonts.css">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="stylesheet" href="{up}assets/download.css">
-<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('theme');if(t){{document.documentElement.setAttribute('data-theme',t);[].forEach.call(document.querySelectorAll('meta[name=theme-color]'),function(m){{m.removeAttribute('media');m.content=t==='dark'?'#131915':'#F4F1E9'}})}}}}catch(e){{}}</script>
 </head>'''
 
 
