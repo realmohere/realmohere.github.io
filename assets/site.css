@@ -399,3 +399,5 @@ h1, h2, h3, h4, .role, .org, .btn, .get-app-progress li, .hero .intro { overflow
   .chip[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
   .nav a.active { border-bottom: 2px solid Highlight; }
 }
+/* Anywhere else, a word breaks only when it would not fit its line at all */
+body { overflow-wrap: break-word; }
