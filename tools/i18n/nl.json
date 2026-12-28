@@ -42,8 +42,8 @@
  ],
  "raw": [
   [
-   "<a class=\"icon-btn lang\" id=\"lang\" href=\"nl/\" hreflang=\"nl\" lang=\"nl\" title=\"Nederlandse versie\" aria-label=\"Nederlandse versie\" data-goatcounter-click=\"lang-switch\">NL</a>",
-   "<a class=\"icon-btn lang\" id=\"lang\" href=\"../\" hreflang=\"en\" lang=\"en\" title=\"English version\" aria-label=\"English version\" data-goatcounter-click=\"lang-switch-nl\">EN</a>"
+   "<a class=\"icon-btn lang\" id=\"lang\" href=\"nl/\" hreflang=\"nl\" lang=\"nl\" title=\"Nederlandse versie\" aria-label=\"NL, Nederlandse versie\" data-goatcounter-click=\"lang-switch\">NL</a>",
+   "<a class=\"icon-btn lang\" id=\"lang\" href=\"../\" hreflang=\"en\" lang=\"en\" title=\"English version\" aria-label=\"EN, English version\" data-goatcounter-click=\"lang-switch-nl\">EN</a>"
   ],
   [
    "<p class=\"get-app-lang\"><a href=\"nl/#download\" hreflang=\"nl\" lang=\"nl\" data-goatcounter-click=\"lang-switch-download\">Dit onderdeel in het Nederlands</a></p>",
@@ -51,6 +51,7 @@
   ]
  ],
  "strings": {
+  "(opens in a new tab)": "(opent in een nieuw tabblad)",
   "From Linear to Circular": "Van lineair naar circulair",
   "M.A. thesis": "Masterscriptie",
   "Author, written with Duisburg Business & Innovation GmbH": "Auteur, geschreven samen met Duisburg Business & Innovation GmbH",

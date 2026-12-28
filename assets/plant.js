@@ -553,6 +553,8 @@
     });
     // Keep markers on the same side from sitting on top of each other
     // On short screens there is not room for every marker: the oldest (lowest) ones step aside so none slides under the header
+    // While the closing invitation is up, its buttons take the top of the screen: the markers start below them and move down to make room
+    var under = side ? 0 : fv * (finaleBot + 22);
     [-1, 1].forEach(function (side) {
       var col = shown.filter(function (o) { return o.side === side; }).sort(function (a, c) { return c.Y - a.Y; });
       col.forEach(function (o) { o.Y0 = o.Y; });
@@ -561,6 +563,7 @@
         if (!col.length || col[col.length - 1].Y >= navH + 18) break;
         col.shift().drop = true;
       }
+      for (var m = col.length - 1, top = under; m >= 0; m--) { col[m].Y = Math.max(col[m].Y, top); top = col[m].Y + 25; }
     });
     shown = shown.filter(function (o) {
       if (!o.drop) return true;
