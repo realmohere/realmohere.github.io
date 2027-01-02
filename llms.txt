@@ -14,7 +14,7 @@
 
 ## Experience
 
-- Founder, Meetout, self-employed, NL (Sep 2026 – Present): defined the product, its rules and its safety features; built it with AI coding tools (React, TypeScript, Firebase); launched it in English and Dutch on the App Store, with web and Android versions.
+- Creator of Meetout, own app project, NL (Sep 2026 – Present): defined the product, its rules and its safety features; built it with AI coding tools (React, TypeScript, Firebase); launched it in English and Dutch on the App Store, with web and Android versions.
 - Production Operator, ViCentra (Kaleido), Utrecht, NL (Jun 2025 – Sep 2026): GMP cleanroom line for insulin pumps. Introduced pre-staging of critical components before Base Assembly, cutting waiting time. Found a recurring cable-interference risk in a production machine, which led to a permanent engineering fix.
 - Project Assistant, Duisburg Business & Innovation GmbH, DE (Mar 2024 – Sep 2024): green-energy and regional innovation projects: milestone and risk tracking, technical, market and funding research; master's thesis on circular-economy transitions.
 - Business Development Consultant, 1&1 AG, Düsseldorf, DE (Mar 2023 – Feb 2024): Python automation for network monitoring and quality reporting.
