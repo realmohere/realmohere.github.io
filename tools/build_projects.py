@@ -33,7 +33,7 @@ UI = {
         'html_lang': 'en', 'locale': 'en_GB', 'locale_alt': 'nl_NL', 'base': '',
         'illustration': 'Illustration', 'role': 'Role', 'outcome': 'Outcome', 'view': 'View project',
         'read_more': 'Read more', 'placeholder': 'Placeholder.',
-        'badge': 'app-store-en.svg', 'badge_alt': 'Download on the App Store', 'get': 'Get {}',
+        'badge': 'app-store-en.svg', 'badge_alt': 'Download on the App Store', 'new_tab': 'opens in a new tab', 'get': 'Get {}',
         'previous': 'Previous', 'next': 'Next', 'more': 'More projects', 'my_role': 'My role', 'topics': 'Topics',
         'problem': 'The problem', 'approach': 'Approach', 'contribution': 'My contribution',
         'hint_problem': 'What problem or question started this project, in two or three sentences.',
@@ -50,7 +50,7 @@ UI = {
         'html_lang': 'nl', 'locale': 'nl_NL', 'locale_alt': 'en_GB', 'base': 'nl/',
         'illustration': 'Illustratie', 'role': 'Rol', 'outcome': 'Resultaat', 'view': 'Bekijk project',
         'read_more': 'Lees meer', 'placeholder': 'Nog in te vullen.',
-        'badge': 'app-store-nl.svg', 'badge_alt': 'Download in de App Store', 'get': '{} downloaden',
+        'badge': 'app-store-nl.svg', 'badge_alt': 'Download in de App Store', 'new_tab': 'opent in een nieuw tabblad', 'get': '{} downloaden',
         'previous': 'Vorige', 'next': 'Volgende', 'more': 'Meer projecten', 'my_role': 'Mijn rol', 'topics': 'Onderwerpen',
         'problem': 'Het probleem', 'approach': 'Aanpak', 'contribution': 'Mijn bijdrage',
         'hint_problem': 'Welk probleem of welke vraag aan het begin van dit project stond, in twee of drie zinnen.',
@@ -146,7 +146,7 @@ def store_badge(href, p, key, up='../', lang='en'):
     """Apple's official 'Download on the App Store' badge (assets/badges/), unmodified, in place of a text button."""
     u = UI[lang]
     return (f'<a class="get-app-store" href="{E(href)}" target="_blank" rel="noopener" data-goatcounter-click="{gc(lang, "download-" + p["slug"] + "-" + E(key))}">'
-            f'<img src="{up}assets/badges/{u["badge"]}" width="162" height="54" alt="{u["badge_alt"]}"></a>')
+            f'<img src="{up}assets/badges/{u["badge"]}" width="162" height="54" alt="{u["badge_alt"]}"><span class="vh"> ({u["new_tab"]})</span></a>')
 
 
 def downloads_block(p, heading='h2', hid=None, up='../', lang='en'):
@@ -228,7 +228,7 @@ def head_common(lang, up, title, desc, url_path, og_type, ld):
 <link rel="stylesheet" href="{up}assets/fonts.css">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="stylesheet" href="{up}assets/download.css">
-<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('theme');if(t){{document.documentElement.setAttribute('data-theme',t);[].forEach.call(document.querySelectorAll('meta[name=theme-color]'),function(m){{m.removeAttribute('media');m.content=t==='dark'?'#131915':'#F4F1E9'}})}}}}catch(e){{}}</script>
 </head>'''
 
 
@@ -239,7 +239,7 @@ def top_bar(lang, nav, switch_href):
 <header class="top"><div class="top-in">
   <a class="mark" href="../">Mo<span class="mark-rest"> Mohammadi</span></a>
   <nav class="nav" aria-label="{u["site"]}">{nav}</nav>
-  <a class="icon-btn lang" href="{switch_href}" hreflang="{u["switch_lang"]}" lang="{u["switch_lang"]}" title="{u["switch_label"]}" aria-label="{u["switch_label"]}" data-goatcounter-click="{gc(lang, 'lang-switch')}">{u["switch"]}</a>
+  <a class="icon-btn lang" href="{switch_href}" hreflang="{u["switch_lang"]}" lang="{u["switch_lang"]}" title="{u["switch_label"]}" aria-label="{u["switch"]}, {u["switch_label"]}" data-goatcounter-click="{gc(lang, 'lang-switch')}">{u["switch"]}</a>
 </div></header>'''
 
 

@@ -36,14 +36,14 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/download.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);[].forEach.call(document.querySelectorAll('meta[name=theme-color]'),function(m){m.removeAttribute('media');m.content=t==='dark'?'#131915':'#F4F1E9'})}}catch(e){}</script>
 </head>
 <body class="detail">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
   <a class="mark" href="../">Mo<span class="mark-rest"> Mohammadi</span></a>
   <nav class="nav" aria-label="Site"><a href="../#projects">All projects</a><a href="../apps/">Apps</a><a href="../#contact">Contact</a></nav>
-  <a class="icon-btn lang" href="../nl/projects/meetout.html" hreflang="nl" lang="nl" title="Nederlandse versie" aria-label="Nederlandse versie" data-goatcounter-click="lang-switch">NL</a>
+  <a class="icon-btn lang" href="../nl/projects/meetout.html" hreflang="nl" lang="nl" title="Nederlandse versie" aria-label="NL, Nederlandse versie" data-goatcounter-click="lang-switch">NL</a>
 </div></header>
 <main id="main" class="d-wrap">
   <p class="d-back"><a href="../#projects"><span aria-hidden="true">←</span> All projects</a></p>
@@ -65,7 +65,7 @@
           <p class="dl-note">This downloads the app file (.apk). Meetout is not on Google Play yet, so your phone asks you to allow the install once.</p><p><a class="dl-help" href="https://meetout-db3f1.web.app/download/">Install help, step by step <span aria-hidden="true">→</span></a></p>
         </li><li class="dl-row">
           <h3>iPhone and iPad</h3>
-          <p><a class="get-app-store" href="https://apps.apple.com/nl/app/id6840087845" target="_blank" rel="noopener" data-goatcounter-click="download-meetout-ios"><img src="../assets/badges/app-store-en.svg" width="162" height="54" alt="Download on the App Store"></a></p>
+          <p><a class="get-app-store" href="https://apps.apple.com/nl/app/id6840087845" target="_blank" rel="noopener" data-goatcounter-click="download-meetout-ios"><img src="../assets/badges/app-store-en.svg" width="162" height="54" alt="Download on the App Store"><span class="vh"> (opens in a new tab)</span></a></p>
           <p class="dl-note">Free on the App Store, for iPhone and iPad.</p>
         </li><li class="dl-row">
           <h3>Mac</h3>

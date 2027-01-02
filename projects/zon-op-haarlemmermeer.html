@@ -36,14 +36,14 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/download.css">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);[].forEach.call(document.querySelectorAll('meta[name=theme-color]'),function(m){m.removeAttribute('media');m.content=t==='dark'?'#131915':'#F4F1E9'})}}catch(e){}</script>
 </head>
 <body class="detail">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
   <a class="mark" href="../">Mo<span class="mark-rest"> Mohammadi</span></a>
   <nav class="nav" aria-label="Site"><a href="../#projects">All projects</a><a href="../apps/">Apps</a><a href="../#contact">Contact</a></nav>
-  <a class="icon-btn lang" href="../nl/projects/zon-op-haarlemmermeer.html" hreflang="nl" lang="nl" title="Nederlandse versie" aria-label="Nederlandse versie" data-goatcounter-click="lang-switch">NL</a>
+  <a class="icon-btn lang" href="../nl/projects/zon-op-haarlemmermeer.html" hreflang="nl" lang="nl" title="Nederlandse versie" aria-label="NL, Nederlandse versie" data-goatcounter-click="lang-switch">NL</a>
 </div></header>
 <main id="main" class="d-wrap">
   <p class="d-back"><a href="../#projects"><span aria-hidden="true">←</span> All projects</a></p>
